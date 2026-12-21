@@ -1,6 +1,6 @@
 // hehk.run look (cobalt, Bricolage headlines with hehk's coral accent word,
-// Manrope body, dark phone frames) for the product story. The closing essay
-// changes voice on purpose: white, narrow, Newsreader serif.
+// Manrope body, dark phone frames). Content width follows the nav and the
+// Ericsson page: 80% wide (90% below 992px), left edge on the logo.
 
 $cobalt-bg:
   radial-gradient(circle at 85% 8%, rgba(255, 107, 87, 0.28), transparent 28rem),
@@ -9,7 +9,6 @@ $cobalt-bg:
 
 $display: "Bricolage Grotesque Variable", sans-serif;
 $body: "Manrope Variable", sans-serif;
-$serif: "Newsreader Variable", Georgia, serif;
 $ink: #0e1630;
 $ink-muted: #545f7d;
 
@@ -58,8 +57,20 @@ $ink-muted: #545f7d;
 }
 
 .column {
-  max-width: 68rem;
+  width: 80%;
   margin: 0 auto;
+
+  > p {
+    max-width: 60ch;
+  }
+
+  > p + p {
+    margin-top: 1.6rem;
+  }
+
+  @media (max-width: 992px) {
+    width: 90%;
+  }
 }
 
 .moment {
@@ -68,17 +79,21 @@ $ink-muted: #545f7d;
 
 // HERO
 .hero {
-  padding: 14rem 2.4rem 8rem;
+  padding: 14rem 0 8rem;
   overflow: hidden;
 }
 
 .heroInner {
-  max-width: 120rem;
+  width: 80%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 6rem;
   align-items: center;
+
+  @media (max-width: 992px) {
+    width: 90%;
+  }
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -128,11 +143,10 @@ $ink-muted: #545f7d;
 .process {
   background: #fff;
   color: $ink;
-  padding: 10rem 2.4rem;
+  padding: 10rem 0;
 
   p {
     color: $ink-muted;
-    max-width: 52ch;
   }
 }
 
@@ -140,7 +154,7 @@ $ink-muted: #545f7d;
 .muted {
   background: #f7f8fa;
   color: $ink;
-  padding: 10rem 2.4rem 12rem;
+  padding: 10rem 0 12rem;
 
   p {
     color: $ink-muted;
@@ -150,6 +164,7 @@ $ink-muted: #545f7d;
 // Turning points: a plain two-column definition list.
 .turns {
   margin: 4rem 0 0;
+  max-width: 90rem;
 
   > div {
     display: grid;
@@ -191,7 +206,7 @@ $ink-muted: #545f7d;
 
 // PART 2
 .partTwo {
-  padding: 12rem 2.4rem;
+  padding: 12rem 0;
 }
 
 .steps {
@@ -232,57 +247,13 @@ $ink-muted: #545f7d;
   margin: 8rem 0 0;
 }
 
-// CLOSING ESSAY: a different voice.
-.essayWrap {
+// CLOSING: plain text, the page's own type, no link.
+.closing {
   background: #fff;
-}
-
-.essay {
-  color: #1d1d1f;
-  font-family: $serif;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 14rem 2.4rem 12rem;
-
-  h2 {
-    font-family: $serif;
-    font-weight: 500;
-    font-size: clamp(3.4rem, 4vw, 4.6rem);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    margin: 0 0 4rem;
-  }
+  color: $ink;
+  padding: 12rem 0 14rem;
 
   p {
-    font-family: $serif;
-    font-size: 2.1rem;
-    line-height: 1.7;
-    margin: 0 0 2.4rem;
-    color: #2a2a2e;
-  }
-
-  sup {
-    font-size: 0.6em;
-    line-height: 0;
-    margin-left: 0.15em;
-
-    a {
-      color: #1f4fd8;
-      text-decoration: none;
-    }
-  }
-}
-
-.notes {
-  margin: 6rem 0 0;
-  padding: 2.4rem 0 0 2rem;
-  border-top: 1px solid #d9d9de;
-  font-size: 1.5rem;
-  line-height: 1.5;
-  color: #6b6b73;
-
-  li {
-    padding-left: 0.4rem;
-    margin-bottom: 0.6rem;
+    color: $ink-muted;
   }
 }
