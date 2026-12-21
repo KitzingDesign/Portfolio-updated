@@ -1,222 +1,190 @@
 import { Helmet } from "react-helmet";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/manrope";
 import styles from "./Hehk.module.scss";
 import Footer from "@/components/Layout/Footer";
 import CompareSlider from "./components/CompareSlider";
-import SketchPair from "./components/SketchPair";
+import AnnotatedPhone, { Callout } from "./components/AnnotatedPhone";
+import FartKollenScreen from "./components/FartKollenScreen";
 import HomeScreen from "@/assets/images/hehk/home.png";
-import DuelScreen from "@/assets/images/hehk/duel.png";
 
-// DRAFT (spike): look-and-feel only. Copy is placeholder written from the
-// brainstorm, sketches and FartKollen screens are placeholders.
+// DRAFT (spike): copy is placeholder written from the brainstorm; the
+// FartKollen screen and sketches are placeholders.
 
-const PART_ONE_TURNS = [
+const FARTKOLLEN_CALLOUTS: Callout[] = [
   {
-    title: "Running, not everything",
-    assumed: "Friends asked for cycling and other sports, so I added them.",
-    saw: "Once it was live, it was too much at once. Nothing stood out.",
-    changed: "I went back to running only.",
+    x: 30,
+    y: 17,
+    side: "right",
+    title: "Running only",
+    text: "Friends asked for cycling and swimming. Live, it was too much at once, so the sport switcher went.",
   },
   {
-    title: "From today, not forever",
-    assumed: "Importing everyone's full running history would be fun to look at.",
-    saw: "In use, lifetime numbers became irrelevant. Nobody was playing.",
-    changed: "Only runs after signup count, so everyone starts the game together.",
+    x: 22,
+    y: 30,
+    side: "left",
+    title: "From signup, not forever",
+    text: "Lifetime distance from years of imported runs felt fun, but nobody played with it. Now only new runs count.",
   },
   {
-    title: "The duel is the game",
-    assumed: "XP, levels and the map were the heart of the app.",
-    saw: "What my friends and I kept coming back to was challenging each other.",
-    changed: "Duels became the core, front and centre on the home screen.",
+    x: 25,
+    y: 68,
+    side: "right",
+    title: "Duels instead",
+    text: "The leaderboard was fine. Challenging each other was what we kept coming back to.",
   },
 ];
 
-const PART_TWO_TURNS = [
+const HEHK_CALLOUTS: Callout[] = [
   {
-    title: "Fair duels",
-    text: "Friends at different levels couldn't duel on equal terms. Fair mode measures each runner against their own normal effort, so a beginner can beat a marathoner.",
-  },
-  {
-    title: "Weekly goals",
-    text: "Three personal goals every week keep people engaged without having to duel all the time.",
-  },
-  {
+    x: 24,
+    y: 13,
+    side: "left",
     title: "The watch you have",
     text: "It started as Garmin only. People wanted their own devices, so Apple Health and Health Connect followed.",
   },
   {
-    title: "Less, but clearer",
-    text: "Screen by screen, decluttering and restructuring until every view had one job.",
+    x: 40,
+    y: 36,
+    side: "right",
+    title: "Duels up front",
+    text: "The core of the app sits first on the home screen, with a Fair mode so friends at different levels can compete.",
   },
+  {
+    x: 20,
+    y: 85,
+    side: "left",
+    title: "Weekly goals",
+    text: "Three personal goals a week keep people engaged without having to duel all the time.",
+  },
+];
+
+const STEPS = [
+  { title: "FartKollen", text: "Play with the idea" },
+  { title: "Market check", text: "Does this exist already?" },
+  { title: "Web app", text: "New codebase, built to last" },
+  { title: "iPhone & Android", text: "In the stores today" },
 ];
 
 const HehkPage = () => {
   return (
-    <div className={styles.page}>
+    <>
       <Helmet>
         <title>hehk – From idea to production | Jakob Kitzing</title>
       </Helmet>
 
-      {/* HERO: full hehk look */}
-      <header className={`${styles.cobalt} ${styles.hero}`}>
-        <div className={styles.heroInner}>
-          <div className={styles.heroText}>
-            <p className={styles.eyebrow}>Case study · 2026</p>
-            <h1 className={styles.display}>
-              From a <span className={styles.accentLight}>playful</span> idea to an
-              app in production
-            </h1>
-            <p className={styles.promise}>
-              I built a running game by designing with AI in short loops with my
-              friends, instead of long rounds of polished mockups.
-            </p>
-            <p className={styles.summary}>
-              What began as a fun experiment, coding an idea together with Claude,
-              turned into a real app once my friends started using it and showed
-              me what actually mattered. Along the way I learned that the fastest
-              route to a good product isn't a perfect design, but getting
-              something in front of people early and listening closely.
-            </p>
-            <a
-              className={styles.liveLink}
-              href="https://hehk.run"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live on iPhone and Android · hehk.run ↗
-            </a>
-          </div>
-          <div className={styles.heroPhone}>
-            <CompareSlider
-              topSrc={HomeScreen}
-              topAlt="hehk home screen: level, weekly goals and duels"
-            />
-          </div>
+      <header className={styles.header}>
+        <div className={styles.year} aria-hidden>
+          2026
+        </div>
+        <div className={styles.titleBlock}>
+          <h1>
+            hehk
+            <span>From a playful idea to an app in production</span>
+          </h1>
+        </div>
+        <div className={styles.heroPhone}>
+          <span className={styles.circle} aria-hidden />
+          <CompareSlider
+            topSrc={HomeScreen}
+            topAlt="hehk home screen: level, duels and weekly goals"
+          />
         </div>
       </header>
 
-      {/* PART 1: workbench */}
-      <section className={styles.paper} id="part-1">
-        <div className={styles.column}>
-          <p className={styles.eyebrowDark}>Part 1 · Playing with an idea</p>
-          <h2 className={styles.heading}>
-            It started as <span className={styles.accentDark}>play</span>
-          </h2>
-          <p>
-            FartKollen was never meant to be a product. It was a fun idea I wanted
-            to try: what if my runs felt like a game? I explored it the way I'd
-            explore a sketch, by building it together with Claude, mixing quick AI
-            prototypes with my own rough drawings whenever I wanted a detail to
-            look or feel a certain way.
-          </p>
-          <p>
-            Within days, my friends and I were using it for real. That's where it
-            got interesting, because real use kept proving my assumptions wrong.
-          </p>
-        </div>
-
-        <div className={styles.turns}>
-          {PART_ONE_TURNS.map((t, i) => (
-            <article key={t.title} className={styles.turnCard}>
-              <span className={styles.turnNumber}>0{i + 1}</span>
-              <h3>{t.title}</h3>
-              <dl>
-                <dt>I assumed</dt>
-                <dd>{t.assumed}</dd>
-                <dt>Then I saw</dt>
-                <dd>{t.saw}</dd>
-                <dt>So I changed</dt>
-                <dd>{t.changed}</dd>
-              </dl>
-            </article>
-          ))}
-        </div>
-
-        <div className={styles.moment}>
-          <SketchPair
-            sketchLabel="Early dashboard sketch"
-            resultAlt="FartKollen dashboard"
-            caption="I sketched how I wanted the dashboard to feel, then built it with Claude in an afternoon."
-          />
-        </div>
-      </section>
-
-      {/* PART 2: back to cobalt */}
-      <section className={`${styles.cobalt} ${styles.partTwo}`} id="part-2">
-        <div className={styles.column}>
-          <p className={styles.eyebrow}>Part 2 · Building the product</p>
-          <h2 className={styles.heading}>
-            Then it had to <span className={styles.accentLight}>work</span>
-          </h2>
-          <p>
-            Before going further, I looked at where the idea would fit among
-            existing running apps. Nothing quite like it existed. That's when play
-            turned into intent: I started over in a new codebase, with a tech
-            stack chosen for production, first as a web app and then as the
-            mobile app it is today.
-          </p>
-          <ol className={styles.steps}>
-            <li>FartKollen</li>
-            <li>Market check</li>
-            <li>Web app</li>
-            <li>iPhone &amp; Android</li>
-          </ol>
-          <p>
-            The loops didn't stop when the work got serious. People kept using
-            it, and I kept changing it.
-          </p>
-        </div>
-
-        <div className={styles.turnsGrid}>
-          {PART_TWO_TURNS.map((t) => (
-            <article key={t.title} className={styles.glassCard}>
-              <h3>{t.title}</h3>
-              <p>{t.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className={styles.moment}>
-          <SketchPair
-            tone="cobalt"
-            sketchLabel="Duel screen sketch"
-            resultSrc={DuelScreen}
-            resultAlt="A 7-day distance duel in hehk"
-            caption="The duel screen went through the most rounds, because it became the heart of the app."
-          />
-        </div>
-
-        <p className={styles.proof}>
-          Live on iPhone and Android, and now working on scaling.
+      <section className={styles.section}>
+        <h2>In short</h2>
+        <p className={styles.lead}>
+          I built a running game by designing with AI in short loops with my
+          friends, instead of long rounds of polished mockups. What began as a
+          fun experiment, coding an idea together with Claude, turned into a
+          real app once my friends started using it and showed me what actually
+          mattered. Along the way I learned that the fastest route to a good
+          product isn't a perfect design, but getting something in front of
+          people early and listening closely.
         </p>
       </section>
 
-      {/* CLOSING */}
-      <section className={styles.closing} id="closing">
-        <div className={`${styles.cobalt} ${styles.closingCard}`}>
-          <h2 className={styles.heading}>
-            Where I think UX is <span className={styles.accentLight}>heading</span>
-          </h2>
-          <p>
-            AI raises the floor on interfaces. Good-looking screens are no longer
-            the hard part. What matters is knowing what to build: short feedback
-            loops, staying close to the people you build for, and the judgment to
-            choose between the many good options AI can produce.
+      <section className={styles.section}>
+        <h2>Playing with an idea</h2>
+        <p>
+          FartKollen was never meant to be a product. It was a fun idea I
+          wanted to try: what if my runs felt like a game? I explored it the
+          way I'd explore a sketch, by building it together with Claude, and
+          drew by hand whenever I wanted a detail to look or feel a certain
+          way. Within days my friends and I were using it for real, and real
+          use kept proving my assumptions wrong.
+        </p>
+        <AnnotatedPhone
+          label="FartKollen"
+          screen={<FartKollenScreen />}
+          callouts={FARTKOLLEN_CALLOUTS}
+        />
+        <div className={styles.sketches}>
+          <div className={styles.sketchSlot}>Sketch</div>
+          <div className={styles.sketchSlot}>Sketch</div>
+          <p className={styles.caption}>
+            Placeholder: two of my early sketches next to each other, with one
+            line on what I was after.
           </p>
-          <a
-            className={styles.cta}
-            href="https://hehk.run"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            See hehk ↗
-          </a>
         </div>
       </section>
 
+      <section className={styles.section}>
+        <h2>From play to product</h2>
+        <p>
+          Before going further, I looked at where the idea would fit among
+          existing running apps. Nothing quite like it existed. That's when
+          play turned into intent: I started over in a new codebase, with a
+          tech stack chosen for production.
+        </p>
+        <div className={styles.steps}>
+          {STEPS.map((s, i) => (
+            <div key={s.title} className={styles.step}>
+              <span className={styles.stepDot} aria-hidden>
+                {i + 1}
+              </span>
+              <strong>{s.title}</strong>
+              <span>{s.text}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Building the product</h2>
+        <p>
+          The loops didn't stop when the work got serious. People kept using
+          it, first as a web app and then in the stores, and I kept changing
+          it: decluttering screens until each had one job, and adding what
+          people actually asked for.
+        </p>
+        <AnnotatedPhone
+          label="hehk"
+          screen={<img src={HomeScreen} alt="hehk home screen" />}
+          callouts={HEHK_CALLOUTS}
+        />
+      </section>
+
+      <section className={`${styles.section} ${styles.closing}`}>
+        <h2>Where I think UX is heading</h2>
+        <p>
+          AI raises the floor on interfaces. Good-looking screens are no
+          longer the hard part. What matters is knowing what to build: short
+          feedback loops, staying close to the people you build for, and the
+          judgment to choose between the many good options AI can produce.
+        </p>
+        <p>hehk is live on iPhone and Android, and I'm now working on scaling it.</p>
+        <a
+          className={styles.button}
+          href="https://hehk.run"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit hehk.run
+        </a>
+      </section>
+
       <Footer />
-    </div>
+    </>
   );
 };
 

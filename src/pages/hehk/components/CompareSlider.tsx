@@ -76,10 +76,10 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
         <span className={styles.island} aria-hidden />
       </div>
       <div className={styles.labels} aria-hidden>
-        <span>FartKollen · July</span>
-        <span>hehk · today</span>
+        <span>FartKollen, July</span>
+        <span>hehk, today</span>
       </div>
-      <p className={styles.hint}>Drag the line to see where it started</p>
+      <p className={styles.hint}>Drag to see where it started</p>
     </div>
   );
 };
