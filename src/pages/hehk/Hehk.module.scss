@@ -64,7 +64,8 @@ $ink-muted: #545f7d;
     max-width: 60ch;
   }
 
-  > p + p {
+  > p + p,
+  > ol + p {
     margin-top: 1.6rem;
   }
 
@@ -109,6 +110,11 @@ $ink-muted: #545f7d;
 .summary {
   font-size: 2.2rem !important;
   max-width: 36ch;
+  margin: 0;
+}
+
+.summaryMore {
+  max-width: 56ch;
   margin: 0;
 }
 

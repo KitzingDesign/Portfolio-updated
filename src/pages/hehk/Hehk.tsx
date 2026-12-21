@@ -9,35 +9,41 @@ import SketchPair from "./components/SketchPair";
 import HomeScreen from "@/assets/images/hehk/home.png";
 import DuelScreen from "@/assets/images/hehk/duel.png";
 
-// DRAFT (spike). All copy is a short placeholder for Jakob to rewrite.
-// Sketches and the FartKollen screen are placeholders.
+// DRAFT (spike). Copy is placeholder written from the brainstorm for Jakob
+// to rewrite. Sketches and the FartKollen screen are placeholders.
 
 const PART_ONE = [
   {
-    title: "Running only",
-    text: "Friends wanted cycling too. Once live, it was too much at once.",
+    title: "Running, not everything",
+    text: "Friends asked for cycling and other sports, so I added them. Once it was live, it was too much at once and nothing stood out. I went back to running only.",
   },
   {
-    title: "From signup",
-    text: "Years of imported runs looked fun. Nobody played with them.",
+    title: "From today, not forever",
+    text: "Importing everyone's full running history seemed fun to look at. In use, the lifetime numbers became irrelevant. Now only runs after signup count, so everyone starts the game together.",
   },
   {
-    title: "Duels first",
-    text: "Challenging each other was what we kept coming back to.",
+    title: "The duel is the game",
+    text: "I thought XP, levels and the map were the heart of the app. What my friends and I kept coming back to was challenging each other, so duels became the core, front and centre on the home screen.",
   },
 ];
 
 const PART_TWO = [
   {
     title: "Fair duels",
-    text: "Measured against your own normal effort, so a beginner can beat a marathoner.",
+    text: "Friends at different levels couldn't duel on equal terms. Fair mode measures each runner against their own normal effort, so a beginner can beat a marathoner.",
   },
-  { title: "Weekly goals", text: "Something to chase between duels." },
   {
-    title: "Any watch",
-    text: "From Garmin only to Apple Health and Health Connect.",
+    title: "Weekly goals",
+    text: "Three personal goals every week keep people engaged without having to duel all the time.",
   },
-  { title: "Less on screen", text: "Each view cut down to one job." },
+  {
+    title: "The watch you have",
+    text: "It started as Garmin only. People wanted their own devices, so Apple Health and Health Connect followed.",
+  },
+  {
+    title: "Less, but clearer",
+    text: "Screen by screen, decluttering and restructuring until every view had one job.",
+  },
 ];
 
 const STEPS = ["FartKollen", "Market check", "Web app", "iPhone & Android"];
@@ -57,8 +63,15 @@ const HehkPage = () => {
               an app in production
             </h1>
             <p className={styles.summary}>
-              hehk is a running game I designed with AI, in short loops with my
-              friends instead of long rounds of polished mockups.
+              I built a running game by designing with AI in short loops with my
+              friends, instead of long rounds of polished mockups.
+            </p>
+            <p className={styles.summaryMore}>
+              What began as a fun experiment, coding an idea together with
+              Claude, turned into a real app once my friends started using it
+              and showed me what actually mattered. Along the way I learned that
+              the fastest route to a good product isn't a perfect design, but
+              getting something in front of people early and listening closely.
             </p>
             <a
               className={styles.liveLink}
@@ -84,8 +97,11 @@ const HehkPage = () => {
             How I <span className={styles.accentDark}>worked</span>
           </h2>
           <p>
-            Claude helped me shape the idea and build prototypes in hours. My
-            own sketches decided the details. Real use decided what stayed.
+            Instead of polishing mockups before anyone had seen them, I worked
+            in short loops. Claude helped me shape the idea and build working
+            prototypes in hours. My own sketches decided the details whenever I
+            wanted something to look or feel a certain way. And real use, with
+            friends on their own runs, decided what stayed.
           </p>
         </div>
         <ProcessLoop />
@@ -97,8 +113,15 @@ const HehkPage = () => {
             It started as <span className={styles.accentDark}>play</span>
           </h2>
           <p>
-            FartKollen was a fun idea, built with Claude, never meant to ship.
-            My friends and I used it anyway, and proved me wrong three times.
+            FartKollen was never meant to be a product. It was a fun idea I
+            wanted to try: what if my runs felt like a game? I explored it the
+            way I'd explore a sketch, by building it together with Claude,
+            mixing quick AI prototypes with my own rough drawings.
+          </p>
+          <p>
+            Within days, my friends and I were using it for real. That's where
+            it got interesting, because real use kept proving my assumptions
+            wrong.
           </p>
           <dl className={styles.turns}>
             {PART_ONE.map((t) => (
@@ -113,7 +136,7 @@ const HehkPage = () => {
           <SketchPair
             sketchLabel="Early dashboard sketch"
             resultAlt="FartKollen dashboard"
-            caption="Placeholder caption: what I was after with this sketch."
+            caption="I sketched how I wanted the dashboard to feel, then built it with Claude in an afternoon."
           />
         </div>
       </section>
@@ -124,14 +147,21 @@ const HehkPage = () => {
             Then it had to <span className={styles.accentLight}>work</span>
           </h2>
           <p>
-            Nothing like it existed, so I started over with a stack built for
-            production. The loops kept going.
+            Before going further, I looked at where the idea would fit among
+            existing running apps. Nothing quite like it existed. That's when
+            play turned into intent: I started over in a new codebase, with a
+            tech stack chosen for production, first as a web app and then as the
+            mobile app it is today.
           </p>
           <ol className={styles.steps}>
             {STEPS.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ol>
+          <p>
+            The loops didn't stop when the work got serious. People kept using
+            it, and I kept changing it.
+          </p>
           <dl className={`${styles.turns} ${styles.turnsLight}`}>
             {PART_TWO.map((t) => (
               <div key={t.title}>
@@ -147,10 +177,12 @@ const HehkPage = () => {
             sketchLabel="Duel screen sketch"
             resultSrc={DuelScreen}
             resultAlt="A 7-day distance duel in hehk"
-            caption="Placeholder caption: the duel screen went through the most rounds."
+            caption="The duel screen went through the most rounds, because it became the heart of the app."
           />
         </div>
-        <p className={styles.proof}>Live on iPhone and Android. Now scaling.</p>
+        <p className={styles.proof}>
+          Live on iPhone and Android, and now working on scaling.
+        </p>
       </section>
 
       <section className={styles.closing}>
