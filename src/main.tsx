@@ -12,6 +12,7 @@ import KnowledgeSharingPage from "./pages/knowledgeSharing/KnowledgeSharing.tsx"
 import DigitalizationPage from "./pages/digitalization/Digitalization.tsx";
 import MasterThesisPage from "./pages/masterThesis/MasterThesis.tsx";
 import EricssonPage from "./pages/ericsson/Ericsson.tsx";
+import HehkPage from "./pages/hehk/Hehk.tsx";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "/about", element: <About /> },
       { path: "/ericsson", element: <EricssonPage /> },
+      { path: "/hehk", element: <HehkPage /> },
       { path: "/thesis", element: <MasterThesisPage /> },
       { path: "/knowledge", element: <KnowledgeSharingPage /> },
       { path: "/calmifly", element: <CalmiflyPage /> },

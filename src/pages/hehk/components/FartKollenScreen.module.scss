@@ -1,0 +1,106 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  background: #0b0f14;
+  color: #f5f7fa;
+  font-family: "Manrope Variable", sans-serif;
+  padding: 4.4rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.2rem;
+  overflow: hidden;
+}
+
+.status {
+  position: absolute;
+  top: 1.2rem;
+  left: 2.2rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 2rem;
+  color: #c6ff3a;
+  letter-spacing: -0.02em;
+}
+
+.sports {
+  display: flex;
+  gap: 0.4rem;
+  background: #171c24;
+  border-radius: 999px;
+  padding: 0.3rem;
+
+  span {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0;
+    border-radius: 999px;
+    color: #a8b0bd;
+    font-weight: 700;
+  }
+
+  .active {
+    background: #c6ff3a;
+    color: #12161c;
+  }
+}
+
+.card {
+  background: #171c24;
+  border: 1px solid #2a313c;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  flex: 1;
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.label {
+  color: #a8b0bd;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.stat {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+
+  small {
+    font-size: 1.4rem;
+    color: #a8b0bd;
+  }
+}
+
+.sub {
+  color: #6b7280;
+  font-size: 1.05rem;
+}
+
+.lb {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #2a313c;
+  font-weight: 600;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.tag {
+  margin-top: auto;
+  align-self: center;
+  font-size: 1rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

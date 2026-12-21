@@ -1,0 +1,336 @@
+// hehk.run look: cobalt gradient with coral glows, Bricolage headlines with
+// one coral accent word, Manrope body, dark phone frames. Part 1 uses a
+// quieter paper "workbench" mood instead.
+
+$cobalt-bg:
+  radial-gradient(circle at 85% 8%, rgba(255, 107, 87, 0.28), transparent 28rem),
+  radial-gradient(circle at 10% 70%, rgba(120, 160, 255, 0.35), transparent 36rem),
+  linear-gradient(170deg, #2457e6 0%, #1f4fd8 45%, #173a9e 100%);
+
+$display: "Bricolage Grotesque Variable", sans-serif;
+$body: "Manrope Variable", sans-serif;
+
+.page {
+  font-family: $body;
+  font-size: 1.7rem;
+  line-height: 1.6;
+
+  p {
+    font-size: 1.8rem;
+    line-height: 1.65;
+  }
+}
+
+.cobalt {
+  background: $cobalt-bg;
+  color: #fff;
+
+  p {
+    color: rgba(255, 255, 255, 0.88);
+  }
+}
+
+.paper {
+  background-color: #f6f2ea;
+  background-image:
+    linear-gradient(rgba(59, 52, 40, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 52, 40, 0.06) 1px, transparent 1px);
+  background-size: 2.4rem 2.4rem;
+  color: #2a251d;
+  padding: 10rem 2.4rem 12rem;
+
+  p {
+    color: #4a4335;
+  }
+}
+
+.display {
+  font-family: $display;
+  font-weight: 800;
+  font-size: clamp(4.2rem, 6vw, 7.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.heading {
+  font-family: $display;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 4.5vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 2.4rem;
+}
+
+.accentLight {
+  color: #ffc2b8;
+}
+
+.accentDark {
+  color: #a8321f;
+}
+
+.eyebrow,
+.eyebrowDark {
+  font-size: 1.4rem !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 1.6rem;
+}
+
+.eyebrow {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.eyebrowDark {
+  color: #a8321f !important;
+}
+
+// HERO
+.hero {
+  padding: 14rem 2.4rem 8rem;
+  overflow: hidden;
+}
+
+.heroInner {
+  max-width: 120rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 6rem;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.promise {
+  font-size: 2.2rem !important;
+  font-weight: 600;
+  color: #fff !important;
+  max-width: 38ch;
+  margin: 0;
+}
+
+.summary {
+  max-width: 56ch;
+  margin: 0;
+}
+
+.liveLink {
+  align-self: flex-start;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+  }
+}
+
+.heroPhone {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+// SHARED LAYOUT
+.column {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.moment {
+  margin-top: 8rem;
+}
+
+// PART 1
+.turns {
+  max-width: 110rem;
+  margin: 6rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.turnCard {
+  background: #fffdf8;
+  border: 1px solid rgba(59, 52, 40, 0.15);
+  border-radius: 1.6rem;
+  padding: 2.8rem;
+  box-shadow: 0 10px 24px -16px rgba(59, 52, 40, 0.35);
+
+  &:nth-child(2) {
+    transform: rotate(0.6deg);
+  }
+
+  &:nth-child(3) {
+    transform: rotate(-0.5deg);
+  }
+
+  h3 {
+    font-family: $display;
+    font-weight: 800;
+    font-size: 2.4rem;
+    margin: 0.6rem 0 1.6rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dt {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a8321f;
+    margin-top: 1.2rem;
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    font-size: 1.6rem;
+    color: #4a4335;
+  }
+}
+
+.turnNumber {
+  font-family: $display;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: rgba(59, 52, 40, 0.4);
+}
+
+// PART 2
+.partTwo {
+  padding: 12rem 2.4rem;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 3.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  counter-reset: step;
+
+  li {
+    counter-increment: step;
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: 700;
+    font-size: 1.5rem;
+
+    &::before {
+      content: counter(step) "  ";
+      color: #ffc2b8;
+    }
+
+    &:last-child {
+      background: #fff;
+      color: #1f4fd8;
+    }
+  }
+}
+
+.turnsGrid {
+  max-width: 110rem;
+  margin: 6rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.4rem;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glassCard {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2rem;
+  padding: 2.8rem;
+
+  h3 {
+    font-family: $display;
+    font-weight: 800;
+    font-size: 2.4rem;
+    margin: 0 0 0.8rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+}
+
+.proof {
+  text-align: center;
+  font-family: $display;
+  font-weight: 800;
+  font-size: 2.6rem !important;
+  color: #fff !important;
+  margin: 8rem 0 0;
+}
+
+// CLOSING
+.closing {
+  background: #fff;
+  padding: 10rem 2.4rem;
+}
+
+.closingCard {
+  max-width: 110rem;
+  margin: 0 auto;
+  border-radius: 3rem;
+  padding: 7rem 6rem;
+
+  p {
+    max-width: 60ch;
+  }
+
+  @media (max-width: 700px) {
+    padding: 4.8rem 2.8rem;
+  }
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 2.4rem;
+  padding: 1.4rem 2.6rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f4fd8;
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-decoration: none;
+
+  &:hover {
+    color: #1a3fae;
+  }
+}
