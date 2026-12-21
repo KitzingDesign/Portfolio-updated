@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import styles from "./NavBar.module.scss";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
+
+// Pages whose header is a dark colour field: the bar starts in white there.
+const DARK_HEADER_PATHS = ["/hehk"];
 
 const NavBar = () => {
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [menu, setMenu] = useState<boolean>(false);
+  const { pathname } = useLocation();
+  const onDark = DARK_HEADER_PATHS.includes(pathname) && !scrolled && !menu;
 
   const handleScroll = () => {
     const offset = window.scrollY;
@@ -31,7 +36,9 @@ const NavBar = () => {
   };
 
   return (
-    <nav className={scrolled ? styles.sticky : styles.unSticky}>
+    <nav
+      className={`${scrolled ? styles.sticky : styles.unSticky} ${onDark ? styles.onDark : ""}`}
+    >
       <div className={styles.container}>
         <NavLink to="/#home">
           <div
@@ -92,13 +99,13 @@ const NavBar = () => {
         </nav>
         <div className={styles.mobileNav}>
           <FiMenu
-            color={"#00000"}
+            color={onDark ? "#ffffff" : "#000000"}
             size={25}
             onClick={handleMenu}
             className={menu ? styles.mobileNavMenu : ""}
           />
           <FiX
-            color={"#00000"}
+            color={onDark ? "#ffffff" : "#000000"}
             size={25}
             onClick={handleMenu}
             className={menu ? "" : styles.mobileNavMenu}

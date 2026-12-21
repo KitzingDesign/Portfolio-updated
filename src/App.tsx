@@ -46,7 +46,8 @@ const App = () => {
           </motion.div>
         </AnimatePresence>
       </main>
-      {matPopup && (
+      {/* The hehk page opens on an interactive phone the popup would cover. */}
+      {matPopup && location.pathname !== "/hehk" && (
         <ToastModal
           message="I’ve coded an online cookbook! Want to check it out?"
           buttonText="Bring me there!"

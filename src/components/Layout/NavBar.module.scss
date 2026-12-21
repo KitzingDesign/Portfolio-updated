@@ -191,3 +191,16 @@
     }
   }
 }
+
+// Over a dark page header (see DARK_HEADER_PATHS in NavBar.tsx).
+.onDark {
+  .container svg path {
+    fill: #fff;
+  }
+
+  .link,
+  .link:hover,
+  .activeLink {
+    color: #fff;
+  }
+}

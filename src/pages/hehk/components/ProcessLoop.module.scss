@@ -1,0 +1,61 @@
+.figure {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 80rem;
+  height: auto;
+  margin: 0 auto;
+  font-family: "Manrope Variable", sans-serif;
+  overflow: visible;
+}
+
+.loopPath {
+  fill: none;
+  stroke: #1f4fd8;
+  stroke-width: 3;
+}
+
+.entryPath {
+  fill: none;
+  stroke: #ff6b57;
+  stroke-width: 3;
+  stroke-dasharray: 6 7;
+}
+
+.arrowHead {
+  fill: #1f4fd8;
+}
+
+.dot {
+  fill: #fff;
+  stroke: #1f4fd8;
+  stroke-width: 4;
+}
+
+.title,
+.entryTitle {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  fill: #0e1630;
+}
+
+.entryTitle {
+  fill: #a8321f;
+}
+
+.sub {
+  font-size: 15px;
+  font-weight: 500;
+  fill: #545f7d;
+}
+
+.center {
+  text-anchor: middle;
+  font-size: 17px;
+  font-weight: 600;
+  fill: #545f7d;
+}

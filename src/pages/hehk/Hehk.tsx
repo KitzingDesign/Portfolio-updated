@@ -1,190 +1,205 @@
 import { Helmet } from "react-helmet";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader";
 import styles from "./Hehk.module.scss";
 import Footer from "@/components/Layout/Footer";
 import CompareSlider from "./components/CompareSlider";
-import AnnotatedPhone, { Callout } from "./components/AnnotatedPhone";
-import FartKollenScreen from "./components/FartKollenScreen";
+import ProcessLoop from "./components/ProcessLoop";
+import SketchPair from "./components/SketchPair";
 import HomeScreen from "@/assets/images/hehk/home.png";
+import DuelScreen from "@/assets/images/hehk/duel.png";
 
-// DRAFT (spike): copy is placeholder written from the brainstorm; the
-// FartKollen screen and sketches are placeholders.
+// DRAFT (spike). All copy is a short placeholder for Jakob to rewrite.
+// Sketches, the FartKollen screen and the essay's sources are placeholders.
 
-const FARTKOLLEN_CALLOUTS: Callout[] = [
+const PART_ONE = [
   {
-    x: 30,
-    y: 17,
-    side: "right",
     title: "Running only",
-    text: "Friends asked for cycling and swimming. Live, it was too much at once, so the sport switcher went.",
+    text: "Friends wanted cycling too. Once live, it was too much at once.",
   },
   {
-    x: 22,
-    y: 30,
-    side: "left",
-    title: "From signup, not forever",
-    text: "Lifetime distance from years of imported runs felt fun, but nobody played with it. Now only new runs count.",
+    title: "From signup",
+    text: "Years of imported runs looked fun. Nobody played with them.",
   },
   {
-    x: 25,
-    y: 68,
-    side: "right",
-    title: "Duels instead",
-    text: "The leaderboard was fine. Challenging each other was what we kept coming back to.",
+    title: "Duels first",
+    text: "Challenging each other was what we kept coming back to.",
   },
 ];
 
-const HEHK_CALLOUTS: Callout[] = [
+const PART_TWO = [
   {
-    x: 24,
-    y: 13,
-    side: "left",
-    title: "The watch you have",
-    text: "It started as Garmin only. People wanted their own devices, so Apple Health and Health Connect followed.",
+    title: "Fair duels",
+    text: "Measured against your own normal effort, so a beginner can beat a marathoner.",
   },
+  { title: "Weekly goals", text: "Something to chase between duels." },
   {
-    x: 40,
-    y: 36,
-    side: "right",
-    title: "Duels up front",
-    text: "The core of the app sits first on the home screen, with a Fair mode so friends at different levels can compete.",
+    title: "Any watch",
+    text: "From Garmin only to Apple Health and Health Connect.",
   },
-  {
-    x: 20,
-    y: 85,
-    side: "left",
-    title: "Weekly goals",
-    text: "Three personal goals a week keep people engaged without having to duel all the time.",
-  },
+  { title: "Less on screen", text: "Each view cut down to one job." },
 ];
 
-const STEPS = [
-  { title: "FartKollen", text: "Play with the idea" },
-  { title: "Market check", text: "Does this exist already?" },
-  { title: "Web app", text: "New codebase, built to last" },
-  { title: "iPhone & Android", text: "In the stores today" },
-];
+const STEPS = ["FartKollen", "Market check", "Web app", "iPhone & Android"];
 
 const HehkPage = () => {
   return (
-    <>
+    <div className={styles.page}>
       <Helmet>
         <title>hehk – From idea to production | Jakob Kitzing</title>
       </Helmet>
 
-      <header className={styles.header}>
-        <div className={styles.year} aria-hidden>
-          2026
-        </div>
-        <div className={styles.titleBlock}>
-          <h1>
-            hehk
-            <span>From a playful idea to an app in production</span>
-          </h1>
-        </div>
-        <div className={styles.heroPhone}>
-          <span className={styles.circle} aria-hidden />
-          <CompareSlider
-            topSrc={HomeScreen}
-            topAlt="hehk home screen: level, duels and weekly goals"
-          />
+      <header className={`${styles.cobalt} ${styles.hero}`}>
+        <div className={styles.heroInner}>
+          <div className={styles.heroText}>
+            <h1 className={styles.display}>
+              From a <span className={styles.accentLight}>playful</span> idea to
+              an app in production
+            </h1>
+            <p className={styles.summary}>
+              hehk is a running game I designed with AI, in short loops with my
+              friends instead of long rounds of polished mockups.
+            </p>
+            <a
+              className={styles.liveLink}
+              href="https://hehk.run"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              hehk.run ↗
+            </a>
+          </div>
+          <div className={styles.heroPhone}>
+            <CompareSlider
+              topSrc={HomeScreen}
+              topAlt="hehk home screen: level, duels and weekly goals"
+            />
+          </div>
         </div>
       </header>
 
-      <section className={styles.section}>
-        <h2>In short</h2>
-        <p className={styles.lead}>
-          I built a running game by designing with AI in short loops with my
-          friends, instead of long rounds of polished mockups. What began as a
-          fun experiment, coding an idea together with Claude, turned into a
-          real app once my friends started using it and showed me what actually
-          mattered. Along the way I learned that the fastest route to a good
-          product isn't a perfect design, but getting something in front of
-          people early and listening closely.
-        </p>
-      </section>
-
-      <section className={styles.section}>
-        <h2>Playing with an idea</h2>
-        <p>
-          FartKollen was never meant to be a product. It was a fun idea I
-          wanted to try: what if my runs felt like a game? I explored it the
-          way I'd explore a sketch, by building it together with Claude, and
-          drew by hand whenever I wanted a detail to look or feel a certain
-          way. Within days my friends and I were using it for real, and real
-          use kept proving my assumptions wrong.
-        </p>
-        <AnnotatedPhone
-          label="FartKollen"
-          screen={<FartKollenScreen />}
-          callouts={FARTKOLLEN_CALLOUTS}
-        />
-        <div className={styles.sketches}>
-          <div className={styles.sketchSlot}>Sketch</div>
-          <div className={styles.sketchSlot}>Sketch</div>
-          <p className={styles.caption}>
-            Placeholder: two of my early sketches next to each other, with one
-            line on what I was after.
+      <section className={styles.process}>
+        <div className={styles.column}>
+          <h2 className={styles.heading}>
+            How I <span className={styles.accentDark}>worked</span>
+          </h2>
+          <p>
+            Claude helped me shape the idea and build prototypes in hours. My
+            own sketches decided the details. Real use decided what stayed.
           </p>
         </div>
+        <ProcessLoop />
       </section>
 
-      <section className={styles.section}>
-        <h2>From play to product</h2>
-        <p>
-          Before going further, I looked at where the idea would fit among
-          existing running apps. Nothing quite like it existed. That's when
-          play turned into intent: I started over in a new codebase, with a
-          tech stack chosen for production.
-        </p>
-        <div className={styles.steps}>
-          {STEPS.map((s, i) => (
-            <div key={s.title} className={styles.step}>
-              <span className={styles.stepDot} aria-hidden>
-                {i + 1}
-              </span>
-              <strong>{s.title}</strong>
-              <span>{s.text}</span>
-            </div>
-          ))}
+      <section className={styles.muted} id="part-1">
+        <div className={styles.column}>
+          <h2 className={styles.heading}>
+            It started as <span className={styles.accentDark}>play</span>
+          </h2>
+          <p>
+            FartKollen was a fun idea, built with Claude, never meant to ship.
+            My friends and I used it anyway, and proved me wrong three times.
+          </p>
+          <dl className={styles.turns}>
+            {PART_ONE.map((t) => (
+              <div key={t.title}>
+                <dt>{t.title}</dt>
+                <dd>{t.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className={styles.moment}>
+          <SketchPair
+            sketchLabel="Early dashboard sketch"
+            resultAlt="FartKollen dashboard"
+            caption="Placeholder caption: what I was after with this sketch."
+          />
         </div>
       </section>
 
-      <section className={styles.section}>
-        <h2>Building the product</h2>
-        <p>
-          The loops didn't stop when the work got serious. People kept using
-          it, first as a web app and then in the stores, and I kept changing
-          it: decluttering screens until each had one job, and adding what
-          people actually asked for.
-        </p>
-        <AnnotatedPhone
-          label="hehk"
-          screen={<img src={HomeScreen} alt="hehk home screen" />}
-          callouts={HEHK_CALLOUTS}
-        />
+      <section className={`${styles.cobalt} ${styles.partTwo}`} id="part-2">
+        <div className={styles.column}>
+          <h2 className={styles.heading}>
+            Then it had to <span className={styles.accentLight}>work</span>
+          </h2>
+          <p>
+            Nothing like it existed, so I started over with a stack built for
+            production. The loops kept going.
+          </p>
+          <ol className={styles.steps}>
+            {STEPS.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+          <dl className={`${styles.turns} ${styles.turnsLight}`}>
+            {PART_TWO.map((t) => (
+              <div key={t.title}>
+                <dt>{t.title}</dt>
+                <dd>{t.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className={styles.moment}>
+          <SketchPair
+            tone="cobalt"
+            sketchLabel="Duel screen sketch"
+            resultSrc={DuelScreen}
+            resultAlt="A 7-day distance duel in hehk"
+            caption="Placeholder caption: the duel screen went through the most rounds."
+          />
+        </div>
+        <p className={styles.proof}>Live on iPhone and Android. Now scaling.</p>
       </section>
 
-      <section className={`${styles.section} ${styles.closing}`}>
-        <h2>Where I think UX is heading</h2>
-        <p>
-          AI raises the floor on interfaces. Good-looking screens are no
-          longer the hard part. What matters is knowing what to build: short
-          feedback loops, staying close to the people you build for, and the
-          judgment to choose between the many good options AI can produce.
-        </p>
-        <p>hehk is live on iPhone and Android, and I'm now working on scaling it.</p>
-        <a
-          className={styles.button}
-          href="https://hehk.run"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit hehk.run
-        </a>
+      <section className={styles.essayWrap}>
+        <article className={styles.essay}>
+          <h2>When making is cheap, judgment is the design work</h2>
+          <p>
+            For most of the history of interface design, making the artefact was
+            expensive. Wireframes, mockups and prototypes existed to lower the
+            cost of being wrong before anything was built.
+            <sup>
+              <a href="#note-1">1</a>
+            </sup>
+          </p>
+          <p>
+            That cost is collapsing. A working prototype now takes hours, and AI
+            given the right instructions produces interfaces that are good by
+            default.
+            <sup>
+              <a href="#note-2">2</a>
+            </sup>{" "}
+            The scarce resource moves upstream: deciding what to make, and
+            knowing whether it worked.
+          </p>
+          <p>
+            I expect design processes to reorganise around this. Fewer, larger
+            hand-offs give way to short loops where something real reaches users
+            early and often. The craft shifts from producing screens to framing
+            problems, reading behaviour and choosing between many plausible
+            options.
+            <sup>
+              <a href="#note-3">3</a>
+            </sup>
+          </p>
+          <p>
+            If taste can be partly encoded, what remains hardest to automate is
+            closeness to the people we design for. The organisations that stay
+            closest to their users will be the ones that stay relevant.
+          </p>
+          <ol className={styles.notes}>
+            <li id="note-1">Source to add.</li>
+            <li id="note-2">Source to add.</li>
+            <li id="note-3">Source to add, for example my master's thesis.</li>
+          </ol>
+        </article>
       </section>
 
       <Footer />
-    </>
+    </div>
   );
 };
 
