@@ -258,15 +258,21 @@ const HehkPage = () => {
 
       <section className={styles.closing}>
         <div className={styles.column}>
-          <h2 className={styles.heading}>Where I think UX is heading</h2>
+          <h2 className={styles.heading}>
+            Where I think UX is{" "}
+            <span className={styles.accentDark}>heading</span>
+          </h2>
           <p>
-            When good interfaces are cheap to make, making them stops being the
-            hard part. What matters is knowing what to build.
+            AI has made it fast to build something people can actually use. For
+            me, that didn&apos;t make design matter less. It moved the work
+            earlier and closer to the people using it.
           </p>
           <p>
-            I think the teams that win will work in short loops, stay close to
-            the people they build for, and keep checking what those people
-            actually want.
+            No mockup would have told me &ldquo;we already know who will
+            win&rdquo;. It took a real duel between two real friends. I think UX
+            is heading towards exactly that: less time polishing screens nobody
+            has tried, more time learning from people who use the real thing, in
+            short loops.
           </p>
         </div>
       </section>
