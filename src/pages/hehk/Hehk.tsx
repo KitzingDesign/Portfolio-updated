@@ -1,3 +1,4 @@
+import FartKollenDashboard from "@/assets/images/hehk/fartkollen-dashboard.png";
 import { Helmet } from "react-helmet";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/manrope";
@@ -142,7 +143,8 @@ const HehkPage = () => {
         <div className={styles.moment}>
           <SketchPair
             sketchLabel="Early dashboard sketch"
-            resultAlt="FartKollen dashboard"
+            resultSrc={FartKollenDashboard}
+            resultAlt="FartKollen dashboard: level, XP and a leaderboard"
             caption="I sketched how I wanted the dashboard to feel, then built it with Claude in an afternoon."
           />
           <p className={styles.asideLight}>

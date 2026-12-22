@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import styles from "./CompareSlider.module.scss";
-import FartKollenScreen from "./FartKollenScreen";
+import FartKollenDashboard from "@/assets/images/hehk/fartkollen-dashboard.png";
 
 interface CompareSliderProps {
   topSrc: string;
@@ -48,9 +48,12 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
         >
-          <div className={styles.under}>
-            <FartKollenScreen />
-          </div>
+          <img
+            className={styles.under}
+            src={FartKollenDashboard}
+            alt="FartKollen dashboard: level, XP and a leaderboard"
+            draggable={false}
+          />
           <img
             className={styles.top}
             src={topSrc}
