@@ -70,10 +70,10 @@ const HehkSection = () => {
     <Container>
       <div>
         <TextContainer>
-          <h2 aria-label="hehk. A running game built with AI">
+          <h2 aria-label="hehk. a running game built with AI">
             <span aria-hidden>
               hehk
-              <LogoDot />A running game built with AI
+              <LogoDot />a running game built with AI
             </span>
           </h2>
           <Text>
