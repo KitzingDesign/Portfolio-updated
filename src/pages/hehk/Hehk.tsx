@@ -59,8 +59,8 @@ const HehkPage = () => {
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
             <h1 className={styles.display}>
-              From a <span className={styles.accentLight}>playful</span> idea to
-              an app in production
+              Small loops, <span className={styles.accentLight}>real</span>{" "}
+              feedback: designing with AI
             </h1>
             <p className={styles.summary}>
               Running has always been more fun with friends, but finding the
