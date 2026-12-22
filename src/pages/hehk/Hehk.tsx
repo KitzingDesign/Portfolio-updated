@@ -10,6 +10,7 @@ import SketchPair from "./components/SketchPair";
 import HomeScreen from "@/assets/images/hehk/home.png";
 import DuelScreen from "@/assets/images/hehk/duel.png";
 import GoalsScreen from "@/assets/images/hehk/goals.png";
+import BuildTogether from "@/assets/images/hehk/build-together.png";
 
 // DRAFT (spike). Copy is placeholder written from the brainstorm for Jakob
 // to rewrite. Sketches and the FartKollen screen are placeholders.
@@ -257,23 +258,32 @@ const HehkPage = () => {
       </section>
 
       <section className={styles.closing}>
-        <div className={styles.column}>
-          <h2 className={styles.heading}>
-            Where I think UX is{" "}
-            <span className={styles.accentDark}>heading</span>
-          </h2>
-          <p>
-            AI has made it fast to build something people can actually use. For
-            me, that didn&apos;t make design matter less. It moved the work
-            earlier and closer to the people using it.
-          </p>
-          <p>
-            No mockup would have told me &ldquo;we already know who will
-            win&rdquo;. It took a real duel between two real friends. I think UX
-            is heading towards exactly that: less time polishing screens nobody
-            has tried, more time learning from people who use the real thing, in
-            short loops.
-          </p>
+        <div className={`${styles.column} ${styles.closingRow}`}>
+          <div>
+            <h2 className={styles.heading}>
+              Where I think UX is{" "}
+              <span className={styles.accentDark}>heading</span>
+            </h2>
+            <p>
+              AI has made it fast to build something people can actually use.
+              For me, that didn&apos;t make design matter less. It moved the
+              work earlier and closer to the people using it, so the
+              interactions get shaped together with them, not just for them.
+            </p>
+            <p>
+              No mockup would have told me &ldquo;we already know who will
+              win&rdquo;. It took a real duel between two real friends. I think
+              UX is heading towards exactly that: less time polishing screens
+              nobody has tried, more time learning from people who use the real
+              thing, in short loops.
+            </p>
+          </div>
+          <img
+            className={styles.closingArt}
+            src={BuildTogether}
+            alt="Two people building something together out of blocks"
+            loading="lazy"
+          />
         </div>
       </section>
 

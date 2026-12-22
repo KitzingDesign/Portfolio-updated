@@ -455,6 +455,34 @@ $ink-muted: #545f7d;
   color: rgba(255, 255, 255, 0.8) !important;
 }
 
+// CLOSING: the text with the "building together" illustration beside it
+.closingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34rem;
+  gap: 6rem;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+  }
+}
+
+.closingRow p + p {
+  margin-top: 2rem;
+}
+
+.closingArt {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  justify-self: center;
+
+  @media (max-width: 900px) {
+    max-width: 26rem;
+  }
+}
+
 // CLOSING: plain text, the page's own type, no link.
 .closing {
   background: #fff;
