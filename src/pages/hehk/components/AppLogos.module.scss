@@ -1,0 +1,34 @@
+.fart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: #12161c;
+  white-space: nowrap;
+}
+
+.mascot {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+}
+
+.hehk {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0e1630;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: #1f4fd8;
+}

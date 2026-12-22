@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
+import { FartkontrollLogo, HehkLogo } from "./AppLogos";
 import styles from "./ProcessLoop.module.scss";
 
-// The way of working as two loops joined by the market check: FartKollen,
-// where the idea was found, then hehk., where the product was shaped.
+// The way of working as two loops, each marked with its app's own logo:
+// FartKollen, where the idea was found, then hehk., where the product was
+// shaped.
 // Drawn in SVG so arrows and labels stay locked together at any size; small
 // screens get the same content as a plain list instead.
 
@@ -12,6 +15,7 @@ interface Station {
 
 interface Loop {
   name: string;
+  logo: ReactNode;
   phase: string;
   stations: Station[];
 }
@@ -19,6 +23,7 @@ interface Loop {
 const LOOPS: Loop[] = [
   {
     name: "FartKollen",
+    logo: <FartkontrollLogo />,
     phase: "finding the idea",
     stations: [
       { title: "Brainstorm", sub: "the idea, together with AI" },
@@ -29,6 +34,7 @@ const LOOPS: Loop[] = [
   },
   {
     name: "hehk.",
+    logo: <HehkLogo />,
     phase: "shaping the product",
     stations: [
       { title: "Sketch", sub: "the details, by hand" },
@@ -38,8 +44,6 @@ const LOOPS: Loop[] = [
     ],
   },
 ];
-
-const BRIDGE = { title: "Market check", sub: "is this unique?" };
 
 const CY = 240;
 const R = 115;
@@ -62,7 +66,7 @@ const describe = () =>
   LOOPS.map(
     (l) =>
       `${l.name}, ${l.phase}: ${l.stations.map((s) => s.title.toLowerCase()).join(", ")}, and round again.`,
-  ).join(` Then a ${BRIDGE.title.toLowerCase()}. `);
+  ).join(" Then ");
 
 const ProcessLoop = () => (
   <figure className={styles.figure}>
@@ -99,12 +103,12 @@ const ProcessLoop = () => (
               />
             ))}
 
-            <text x={cx} y={CY - 2} className={styles.name}>
-              {loop.name}
-            </text>
-            <text x={cx} y={CY + 22} className={styles.center}>
-              {loop.phase}
-            </text>
+            <foreignObject x={cx - 95} y={CY - 34} width="190" height="72">
+              <div className={styles.centerBox}>
+                <span className={styles.logo}>{loop.logo}</span>
+                <span className={styles.phase}>{loop.phase}</span>
+              </div>
+            </foreignObject>
 
             {loop.stations.map((s, i) => {
               const a = ANGLES[i];
@@ -140,33 +144,24 @@ const ProcessLoop = () => (
         );
       })}
 
-      {/* The market check joins the two loops */}
+      {/* From the first loop to the second */}
       <path
-        d={`M ${CENTERS[0] + R + 22} ${CY} L ${CENTERS[1] - R - 22} ${CY}`}
+        d={`M ${CENTERS[0] + R + 40} ${CY} L ${CENTERS[1] - R - 40} ${CY}`}
         className={styles.bridgePath}
         markerEnd="url(#loop-arrow)"
       />
-      <text x={600} y={CY - 16} className={styles.bridgeTitle}>
-        {BRIDGE.title}
-      </text>
-      <text x={600} y={CY + 30} className={styles.center}>
-        {BRIDGE.sub}
-      </text>
     </svg>
 
     {/* Small screens: the same loops as a list */}
     <div className={styles.list} aria-hidden>
       {LOOPS.map((loop, li) => (
         <div key={loop.name}>
-          {li === 1 && (
-            <p className={styles.listBridge}>
-              <strong>{BRIDGE.title}</strong> {BRIDGE.sub}
-            </p>
-          )}
+          {li === 1 && <span className={styles.listBridge} />}
           <div className={styles.listLoop}>
-            <p className={styles.listName}>
-              {loop.name} <span>{loop.phase}</span>
-            </p>
+            <div className={styles.listName}>
+              <span className={styles.logo}>{loop.logo}</span>
+              <span className={styles.phase}>{loop.phase}</span>
+            </div>
             <ol>
               {loop.stations.map((s) => (
                 <li key={s.title}>
