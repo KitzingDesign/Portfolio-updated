@@ -9,6 +9,7 @@ import ProcessLoop from "./components/ProcessLoop";
 import SketchPair from "./components/SketchPair";
 import HomeScreen from "@/assets/images/hehk/home.png";
 import DuelScreen from "@/assets/images/hehk/duel.png";
+import GoalsScreen from "@/assets/images/hehk/goals.png";
 
 // DRAFT (spike). Copy is placeholder written from the brainstorm for Jakob
 // to rewrite. Sketches and the FartKollen screen are placeholders.
@@ -27,27 +28,6 @@ const PART_ONE = [
     text: "I thought XP, levels and the map were the heart of the app. What we kept coming back to was challenging each other, so duels moved front and centre on the home screen.",
   },
 ];
-
-const PART_TWO = [
-  {
-    title: "Fair duels",
-    text: "Friends at different levels couldn't duel on equal terms. Fair mode measures each runner against their own normal effort, so a beginner can beat a marathoner.",
-  },
-  {
-    title: "Weekly goals",
-    text: "Three personal goals every week keep people engaged without having to duel all the time.",
-  },
-  {
-    title: "The watch you have",
-    text: "It started as Garmin only. People wanted their own devices, so Apple Health and Health Connect followed.",
-  },
-  {
-    title: "Less, but clearer",
-    text: "Screen by screen, decluttering and restructuring until every view had one job.",
-  },
-];
-
-const STEPS = ["FartKollen", "Market check", "Web app", "iPhone & Android"];
 
 const HehkPage = () => {
   return (
@@ -109,8 +89,8 @@ const HehkPage = () => {
               over in a new repo with a production tech stack. hehk. was about
               shaping the product. That loop brought new insights, which led to
               fair duels, weekly goals, support for more watches and a cleaner
-              layout. It launched first as a web app, then on iPhone and
-              Android.
+              layout. It launched first as a web app, then on iPhone, with
+              Android coming soon.
             </p>
           </div>
         </div>
@@ -161,46 +141,98 @@ const HehkPage = () => {
             Then it had to <span className={styles.accentLight}>work</span>
           </h2>
           <p>
-            Before going further, I looked at where the idea would fit among
-            existing running apps. Nothing quite like it existed. That's when
-            play turned into intent: I started over in a new codebase, with a
-            tech stack chosen for production, first as a web app and then as the
-            mobile app it is today.
+            With hehk. the questions changed. It was no longer &ldquo;is this
+            fun?&rdquo; but &ldquo;does this work for everyone?&rdquo;. I kept
+            the same loop: sketch, build, and let friends try it on their own
+            runs.
           </p>
           <p className={styles.funFact}>
             <strong>Fun fact:</strong> the name hehk. comes from the Finnish
             word <em>hehku</em>, which means &ldquo;glow&rdquo;.
           </p>
-          <ol className={styles.steps}>
-            {STEPS.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-          <p>
-            The loops didn't stop when the work got serious. People kept using
-            it, and I kept changing it.
-          </p>
+
+          <div className={styles.story}>
+            <div className={styles.storyText}>
+              <span className={styles.kicker}>Deep dive</span>
+              <h3 className={styles.storyTitle}>Fair duels</h3>
+              <blockquote className={styles.pullQuote}>
+                &ldquo;We would never be able to have a duel. We already know
+                who will win.&rdquo;
+              </blockquote>
+              <p>
+                Two friends said this to me, one who runs a lot and one who runs
+                a normal amount. Duels only work if both people have a chance to
+                win. Comparing raw kilometres meant the stronger runner always
+                won, so the duel was over before it started.
+              </p>
+              <p>
+                The idea came from football. The European Golden Shoe
+                doesn&apos;t count every goal the same: goals in some leagues
+                are worth more than others. I applied the same thinking to
+                running. Fair mode compares each run with your own last four
+                weeks, so the points show effort, not distance. A beginner can
+                beat a marathoner.
+              </p>
+            </div>
+            <div className={styles.storyPhone}>
+              <img
+                src={DuelScreen}
+                alt="A 7-day distance duel in hehk."
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className={`${styles.story} ${styles.storyFlip}`}>
+            <div className={styles.storyText}>
+              <h3 className={styles.storyTitle}>Weekly goals</h3>
+              <blockquote className={styles.quoteSmall}>
+                &ldquo;But if I don&apos;t use the duel function for a while,
+                why would I go to the app?&rdquo;
+              </blockquote>
+              <p>
+                Duels are the core, but nobody duels every week. Three personal
+                goals each week give people a reason to come back, with or
+                without a challenger.
+              </p>
+            </div>
+            <div className={styles.storyPhone}>
+              <img
+                src={GoalsScreen}
+                alt="hehk. weekly goals: three personal goals for the week"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <h3 className={styles.alsoTitle}>Also along the way</h3>
           <dl className={`${styles.turns} ${styles.turnsLight}`}>
-            {PART_TWO.map((t) => (
-              <div key={t.title}>
-                <dt>{t.title}</dt>
-                <dd>{t.text}</dd>
-              </div>
-            ))}
+            <div>
+              <dt>The watch you have</dt>
+              <dd>
+                It started with Garmin only. Apple Health and Health Connect
+                followed, so friends could join with the device they already
+                wear.
+              </dd>
+            </div>
+            <div>
+              <dt>Less, but clearer</dt>
+              <dd>
+                Screen by screen, I removed and restructured until every view
+                had one job.
+              </dd>
+            </div>
           </dl>
         </div>
-        <div className={styles.moment}>
-          <SketchPair
-            tone="cobalt"
-            sketchLabel="Duel screen sketch"
-            resultSrc={DuelScreen}
-            resultAlt="A 7-day distance duel in hehk."
-            caption="The duel screen went through the most rounds, because it became the heart of the app."
-          />
+        <div className={styles.proof}>
+          <p className={styles.proofLine}>
+            Live on iPhone and soon on Android.
+          </p>
+          <p className={styles.proofSub}>
+            Most users are still friends and friends of friends, but people have
+            started finding it on their own.
+          </p>
         </div>
-        <p className={styles.proof}>
-          Live on iPhone and Android, and now working on scaling.
-        </p>
       </section>
 
       <section className={styles.closing}>

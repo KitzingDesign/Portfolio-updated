@@ -291,42 +291,134 @@ $ink-muted: #545f7d;
   }
 }
 
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 3.2rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  counter-reset: step;
+// One design decision told as a short story, with its screen beside it
+.story {
+  display: grid;
+  grid-template-columns: 1fr 26rem;
+  gap: 8rem;
+  align-items: center;
+  margin-top: 10rem;
 
-  li {
-    counter-increment: step;
-    padding: 0.9rem 1.8rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    font-weight: 700;
-    font-size: 1.5rem;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
 
-    &::before {
-      content: counter(step) "  ";
-      color: #ffc2b8;
-    }
+.storyFlip {
+  grid-template-columns: 26rem 1fr;
 
-    &:last-child {
-      background: #fff;
-      color: #1f4fd8;
+  .storyText {
+    order: 2;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+
+    .storyText {
+      order: 0;
     }
   }
 }
 
-.proof {
-  text-align: center;
+.storyText {
+  max-width: 62rem;
+
+  p + p {
+    margin-top: 1.6rem;
+  }
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.storyTitle {
   font-family: $display;
   font-weight: 800;
-  font-size: 2.6rem !important;
+  font-size: 3.2rem;
+  line-height: 1.1;
+  margin: 0;
+  color: #fff;
+}
+
+.pullQuote {
+  margin: 2.4rem 0 3.2rem;
+  font-family: $display;
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #ffc2b8;
+
+  @media (max-width: 600px) {
+    font-size: 2.8rem;
+  }
+}
+
+.quoteSmall {
+  margin: 1.6rem 0 2.4rem;
+  padding-left: 1.6rem;
+  border-left: 3px solid #ffc2b8;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffc2b8;
+}
+
+.storyPhone {
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+  border-radius: 3.6rem;
+  background: #0b1024;
+  padding: 0.8rem;
+  box-shadow: 0 30px 60px -20px rgba(5, 10, 40, 0.55);
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 2.9rem;
+  }
+}
+
+.alsoTitle {
+  margin: 10rem 0 0;
+  font-family: $display;
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: #fff;
+}
+
+.proof {
+  width: 80%;
+  max-width: 70rem;
+  margin: 10rem auto 0;
+  text-align: center;
+
+  @media (max-width: 992px) {
+    width: 90%;
+  }
+}
+
+.proofLine {
+  font-family: $display;
+  font-weight: 800;
+  font-size: 3.2rem !important;
+  line-height: 1.2;
   color: #fff !important;
-  margin: 8rem 0 0;
+  margin: 0;
+}
+
+.proofSub {
+  margin: 1.2rem 0 0;
+  color: rgba(255, 255, 255, 0.8) !important;
 }
 
 // CLOSING: plain text, the page's own type, no link.
