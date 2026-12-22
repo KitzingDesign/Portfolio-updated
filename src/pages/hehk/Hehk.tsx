@@ -63,12 +63,14 @@ const HehkPage = () => {
               an app in production
             </h1>
             <p className={styles.summary}>
-              hehk started as a fun experiment: coding an idea together with
-              Claude and trying it out on my friends. Instead of long rounds of
-              polished mockups, I worked in short loops of sketches, AI
-              prototypes and real use, and let what people actually did decide
-              what stayed. That's how a playful idea became a running game in
-              production.
+              Running has always been more fun with friends, but finding the
+              time to run together is hard. I wanted a way to run together even
+              when we can't, so I started building a web app where we keep each
+              other going by challenging each other to duels. Instead of long
+              rounds of polished mockups, I worked in short loops of sketches,
+              AI prototypes and real use, and let what people actually did
+              decide what stayed. That's how a playful idea became a running
+              game in production.
             </p>
             <a
               className={styles.liveLink}
