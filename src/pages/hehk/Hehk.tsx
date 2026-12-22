@@ -97,16 +97,19 @@ const HehkPage = () => {
             <p>
               The work happened in two loops. FartKollen was about finding the
               idea. I brainstormed with AI, built a first prototype in days
-              rather than weeks, and tried it with close friends. Using it
-              together showed what to cut: other sports, years of imported runs,
-              everything but the duels.
+              rather than weeks, and tried it with close friends. Their feedback
+              showed what to cut and change: keeping it to running only,
+              counting only runs completed after signing up, making duels the
+              heart of the app and reworking parts of the UI, among other
+              things.
             </p>
             <p>
               A market check showed nothing quite like it existed, so I started
               over in a new repo with a production tech stack. hehk. was about
-              shaping the product. That loop gave the app fair duels, weekly
-              goals, support for more watches and a cleaner layout, first as a
-              web app and then on iPhone and Android.
+              shaping the product. That loop brought new insights, which led to
+              fair duels, weekly goals, support for more watches and a cleaner
+              layout. It launched first as a web app, then on iPhone and
+              Android.
             </p>
           </div>
         </div>
