@@ -145,6 +145,11 @@ const HehkPage = () => {
             resultAlt="FartKollen dashboard"
             caption="I sketched how I wanted the dashboard to feel, then built it with Claude in an afternoon."
           />
+          <p className={styles.asideLight}>
+            <strong>Fair warning:</strong> the design was rough, to put it
+            kindly. It was built in a day or two to test the idea, not to look
+            good.
+          </p>
         </div>
       </section>
 
