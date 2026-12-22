@@ -76,7 +76,7 @@ const HehkPage = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit hehk.run <span aria-hidden>↗</span>
+              hehk.run <span aria-hidden>↗</span>
             </a>
           </div>
           <div className={styles.heroPhone}>
