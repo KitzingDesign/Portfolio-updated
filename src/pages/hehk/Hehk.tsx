@@ -59,13 +59,13 @@ const HehkPage = () => {
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
             <h1 className={styles.display}>
-              Small loops, <span className={styles.accentLight}>real</span>{" "}
-              feedback: designing with AI
+              When every run is a{" "}
+              <span className={styles.accentLight}>design review</span>
             </h1>
             <p className={styles.summary}>
               Running is more fun with friends, but finding the time is hard.
-              hehk. lets us run together apart, through duels. The app was
-              built in short iterations: sketches, then AI-built interactive
+              hehk. lets us run together apart, through duels. The app was built
+              in short iterations: sketches, then AI-built interactive
               prototypes that real users (aka my friends) tried, with their
               feedback shaping the next round.
             </p>
