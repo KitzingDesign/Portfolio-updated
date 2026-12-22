@@ -117,9 +117,6 @@ const MiniLoop = ({ loop }: { loop: Loop }) => (
         </g>
       );
     })}
-    <text x={M.cx} y={M.cy + 12} className={styles.again}>
-      ↻
-    </text>
   </svg>
 );
 
