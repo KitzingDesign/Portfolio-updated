@@ -150,27 +150,29 @@ const HehkPage = () => {
             <strong>Fun fact:</strong> the name hehk. comes from the Finnish
             word <em>hehku</em>, which means &ldquo;glow&rdquo;.
           </p>
-
-          <p className={styles.feedbackIntro}>
-            Most of what changed in hehk. started with something a user said.
-            These are the clearest examples.
+          <p className={styles.storiesIntro}>
+            Most of what changed started with something a user said. Here are
+            the clearest examples.
           </p>
 
           <div className={styles.story}>
             <div className={styles.storyText}>
-              <span className={styles.kicker}>
-                From user feedback · deep dive
-              </span>
+              <span className={styles.tag}>User feedback</span>
               <h3 className={styles.storyTitle}>Fair duels</h3>
-              <blockquote className={styles.pullQuote}>
-                &ldquo;We would never be able to have a duel. We already know
-                who will win.&rdquo;
-              </blockquote>
+              <figure className={styles.quote}>
+                <blockquote>
+                  &ldquo;We would never be able to have a duel. We already know
+                  who will win.&rdquo;
+                </blockquote>
+                <figcaption>
+                  Two friends, one who runs a lot and one who runs a normal
+                  amount
+                </figcaption>
+              </figure>
               <p>
-                Two friends said this to me, one who runs a lot and one who runs
-                a normal amount. Duels only work if both people have a chance to
-                win. Comparing raw kilometres meant the stronger runner always
-                won, so the duel was over before it started.
+                Duels only work if both people have a chance to win. Comparing
+                raw kilometres meant the stronger runner always won, so the duel
+                was over before it started.
               </p>
               <p>
                 The idea came from football. The European Golden Shoe
@@ -192,12 +194,15 @@ const HehkPage = () => {
 
           <div className={`${styles.story} ${styles.storyFlip}`}>
             <div className={styles.storyText}>
-              <span className={styles.kicker}>From user feedback</span>
+              <span className={styles.tag}>User feedback</span>
               <h3 className={styles.storyTitle}>Weekly goals</h3>
-              <blockquote className={styles.quoteSmall}>
-                &ldquo;But if I don&apos;t use the duel function for a while,
-                why would I go to the app?&rdquo;
-              </blockquote>
+              <figure className={styles.quote}>
+                <blockquote>
+                  &ldquo;But if I don&apos;t use the duel function for a while,
+                  why would I go to the app?&rdquo;
+                </blockquote>
+                <figcaption>A friend</figcaption>
+              </figure>
               <p>
                 Duels are the core, but nobody duels every week. Three personal
                 goals each week give people a reason to come back, with or
