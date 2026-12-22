@@ -15,15 +15,15 @@ import DuelScreen from "@/assets/images/hehk/duel.png";
 const PART_ONE = [
   {
     title: "Running, not everything",
-    text: "Friends asked for cycling and other sports, so I added them. Once it was live, it was too much at once and nothing stood out. I went back to running only.",
+    text: "Friends asked for cycling and other sports, so I added them. In use, it was too much at once and nothing stood out. I went back to running only.",
   },
   {
     title: "From today, not forever",
-    text: "Importing everyone's full running history seemed fun to look at. In use, the lifetime numbers became irrelevant. Now only runs after signup count, so everyone starts the game together.",
+    text: "Importing everyone's full running history seemed fun. In practice, lifetime numbers didn't matter. Now only runs after signup count, so everyone starts the game together.",
   },
   {
     title: "The duel is the game",
-    text: "I thought XP, levels and the map were the heart of the app. What my friends and I kept coming back to was challenging each other, so duels became the core, front and centre on the home screen.",
+    text: "I thought XP, levels and the map were the heart of the app. What we kept coming back to was challenging each other, so duels moved front and centre on the home screen.",
   },
 ];
 
@@ -122,15 +122,9 @@ const HehkPage = () => {
             It started as <span className={styles.accentDark}>play</span>
           </h2>
           <p>
-            FartKollen was never meant to be a product. It was a fun idea I
-            wanted to try: what if my runs felt like a game? I explored it the
-            way I'd explore a sketch, by building it together with Claude,
-            mixing quick AI prototypes with my own rough drawings.
-          </p>
-          <p>
-            Within days, my friends and I were using it for real. That's where
-            it got interesting, because real use kept proving my assumptions
-            wrong.
+            FartKollen was never meant to be a product. It started with a simple
+            question: what if my runs felt like a game? Once my friends and I
+            used it for real, it kept proving my assumptions wrong.
           </p>
           <dl className={styles.turns}>
             {PART_ONE.map((t) => (
