@@ -63,15 +63,12 @@ const HehkPage = () => {
               an app in production
             </h1>
             <p className={styles.summary}>
-              I built a running game by designing with AI in short loops with my
-              friends, instead of long rounds of polished mockups.
-            </p>
-            <p className={styles.summaryMore}>
-              What began as a fun experiment, coding an idea together with
-              Claude, turned into a real app once my friends started using it
-              and showed me what actually mattered. Along the way I learned that
-              the fastest route to a good product isn't a perfect design, but
-              getting something in front of people early and listening closely.
+              hehk started as a fun experiment: coding an idea together with
+              Claude and trying it out on my friends. Instead of long rounds of
+              polished mockups, I worked in short loops of sketches, AI
+              prototypes and real use, and let what people actually did decide
+              what stayed. That's how a playful idea became a running game in
+              production.
             </p>
             <a
               className={styles.liveLink}
