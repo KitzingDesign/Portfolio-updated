@@ -183,6 +183,23 @@ $ink-muted: #545f7d;
   }
 }
 
+// Two paragraphs side by side, one above each loop
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  margin-top: 2.4rem;
+
+  p {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+
 // PART 1
 .muted {
   background: #f7f8fa;
