@@ -151,9 +151,16 @@ const HehkPage = () => {
             word <em>hehku</em>, which means &ldquo;glow&rdquo;.
           </p>
 
+          <p className={styles.feedbackIntro}>
+            Most of what changed in hehk. started with something a user said.
+            These are the clearest examples.
+          </p>
+
           <div className={styles.story}>
             <div className={styles.storyText}>
-              <span className={styles.kicker}>Deep dive</span>
+              <span className={styles.kicker}>
+                From user feedback · deep dive
+              </span>
               <h3 className={styles.storyTitle}>Fair duels</h3>
               <blockquote className={styles.pullQuote}>
                 &ldquo;We would never be able to have a duel. We already know
@@ -185,6 +192,7 @@ const HehkPage = () => {
 
           <div className={`${styles.story} ${styles.storyFlip}`}>
             <div className={styles.storyText}>
+              <span className={styles.kicker}>From user feedback</span>
               <h3 className={styles.storyTitle}>Weekly goals</h3>
               <blockquote className={styles.quoteSmall}>
                 &ldquo;But if I don&apos;t use the duel function for a while,
@@ -205,7 +213,7 @@ const HehkPage = () => {
             </div>
           </div>
 
-          <h3 className={styles.alsoTitle}>Also along the way</h3>
+          <h3 className={styles.alsoTitle}>Also shaped by feedback</h3>
           <dl className={`${styles.turns} ${styles.turnsLight}`}>
             <div>
               <dt>The watch you have</dt>
@@ -232,6 +240,15 @@ const HehkPage = () => {
             Most users are still friends and friends of friends, but people have
             started finding it on their own.
           </p>
+          <p className={styles.proofMore}>Want to know more about the app?</p>
+          <a
+            className={styles.liveLink}
+            href="https://hehk.run"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit hehk.run <span aria-hidden>↗</span>
+          </a>
         </div>
       </section>
 
