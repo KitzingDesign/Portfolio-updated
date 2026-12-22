@@ -3,8 +3,16 @@
 // Ericsson page: 80% wide (90% below 992px), left edge on the logo.
 
 $cobalt-bg:
-  radial-gradient(circle at 85% 8%, rgba(255, 107, 87, 0.28), transparent 28rem),
-  radial-gradient(circle at 10% 70%, rgba(120, 160, 255, 0.35), transparent 36rem),
+  radial-gradient(
+    circle at 85% 8%,
+    rgba(255, 107, 87, 0.28),
+    transparent 28rem
+  ),
+  radial-gradient(
+    circle at 10% 70%,
+    rgba(120, 160, 255, 0.35),
+    transparent 36rem
+  ),
   linear-gradient(170deg, #2457e6 0%, #1f4fd8 45%, #173a9e 100%);
 
 $display: "Bricolage Grotesque Variable", sans-serif;
@@ -115,17 +123,43 @@ $ink-muted: #545f7d;
 
 .liveLink {
   align-self: flex-start;
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.6rem;
-  padding: 1rem 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.4rem 2.6rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #fff;
+  color: #1f4fd8;
+  font-family: $display;
+  font-weight: 700;
+  font-size: 1.8rem;
   text-decoration: none;
+  box-shadow: 0 12px 28px -12px rgba(5, 10, 40, 0.55);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  span {
+    transition: transform 0.2s ease;
+  }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.24);
-    color: #fff;
+    color: #1f4fd8;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -12px rgba(5, 10, 40, 0.6);
+
+    span {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ffc2b8;
+    outline-offset: 3px;
   }
 }
 

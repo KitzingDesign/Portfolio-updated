@@ -7,10 +7,11 @@ interface CompareSliderProps {
   topAlt: string;
 }
 
-// A phone where hehk sits on top and FartKollen is revealed underneath by
-// dragging the vertical handle (or using the arrow keys on it).
+// A phone showing hehk, with FartKollen peeking in from the right. Dragging
+// the vertical handle left (or the arrow keys on it) reveals more of
+// FartKollen underneath.
 const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
-  const [pos, setPos] = useState(10);
+  const [pos, setPos] = useState(88);
   const screenRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -55,14 +56,14 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
             src={topSrc}
             alt={topAlt}
             draggable={false}
-            style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
+            style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           />
           <div
             className={styles.handle}
             style={{ left: `${pos}%` }}
             role="slider"
             tabIndex={0}
-            aria-label="Compare FartKollen and hehk"
+            aria-label="Compare hehk with FartKollen, where it started"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pos)}
@@ -76,10 +77,9 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
         <span className={styles.island} aria-hidden />
       </div>
       <div className={styles.labels} aria-hidden>
-        <span>FartKollen, July</span>
         <span>hehk, today</span>
+        <span>FartKollen, July</span>
       </div>
-      <p className={styles.hint}>Drag to see where it started</p>
     </div>
   );
 };

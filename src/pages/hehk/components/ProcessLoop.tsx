@@ -59,7 +59,11 @@ const ProcessLoop = () => {
         {angles.map((a, i) => (
           <path
             key={i}
-            d={arc(a, angles[(i + 1) % angles.length] + (i === angles.length - 1 ? 360 : 0))}
+            d={arc(
+              a,
+              angles[(i + 1) % angles.length] +
+                (i === angles.length - 1 ? 360 : 0),
+            )}
             className={styles.loopPath}
             markerEnd="url(#loop-arrow)"
           />
@@ -74,15 +78,26 @@ const ProcessLoop = () => {
           const p = point(a);
           const l = point(a, R + 30);
           const cos = Math.cos((a * Math.PI) / 180);
-          const anchor = Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
+          const anchor =
+            Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
           const dy = i === 0 ? -18 : 0;
           return (
             <g key={s.title}>
               <circle cx={p.x} cy={p.y} r="9" className={styles.dot} />
-              <text x={l.x} y={l.y + dy} textAnchor={anchor} className={styles.title}>
+              <text
+                x={l.x}
+                y={l.y + dy}
+                textAnchor={anchor}
+                className={styles.title}
+              >
                 {s.title}
               </text>
-              <text x={l.x} y={l.y + dy + 22} textAnchor={anchor} className={styles.sub}>
+              <text
+                x={l.x}
+                y={l.y + dy + 22}
+                textAnchor={anchor}
+                className={styles.sub}
+              >
                 {s.sub}
               </text>
             </g>
