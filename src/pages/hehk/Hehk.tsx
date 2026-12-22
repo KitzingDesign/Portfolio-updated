@@ -63,14 +63,11 @@ const HehkPage = () => {
               feedback: designing with AI
             </h1>
             <p className={styles.summary}>
-              Running has always been more fun with friends, but finding the
-              time to run together is hard. I wanted a way to run together even
-              when we can't, so I started building a web app where we keep each
-              other going by challenging each other to duels. Instead of long
-              rounds of polished mockups, I worked in short loops of sketches,
-              AI prototypes and real use, and let what people actually did
-              decide what stayed. That's how a playful idea became a running
-              game in production.
+              Running is more fun with friends, but finding the time is hard.
+              hehk. lets us run together apart, through duels. The app was
+              built in short iterations: sketches, then AI-built interactive
+              prototypes that real users (aka my friends) tried, with their
+              feedback shaping the next round.
             </p>
             <a
               className={styles.liveLink}
