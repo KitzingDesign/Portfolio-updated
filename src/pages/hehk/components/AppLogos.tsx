@@ -3,12 +3,13 @@ import styles from "./AppLogos.module.scss";
 
 // The two apps' marks as they look in their own code.
 
-// FartKollen's mark (its code calls the app "Fartkontroll"): the running
-// mascot in a circle next to the name in Space Grotesk. The mascot's circle
-// colour points at a CSS variable the app never defines, so in the app it
-// shows dark; it's drawn that way here too.
-export const FartkontrollLogo = () => (
-  <span className={styles.fart} role="img" aria-label="Fartkontroll">
+// FartKollen's mark: the app's running mascot in a circle next to the name
+// in Space Grotesk, as in its own code (where the name reads "Fartkontroll";
+// the page uses FartKollen throughout). The mascot's circle colour points at
+// a CSS variable the app never defines, so in the app it shows dark; it's
+// drawn that way here too.
+export const FartKollenLogo = () => (
+  <span className={styles.fart} role="img" aria-label="FartKollen">
     <svg viewBox="0 0 100 100" className={styles.mascot} aria-hidden>
       <circle cx="50" cy="50" r="50" fill="#12161c" />
       <g
@@ -26,7 +27,7 @@ export const FartkontrollLogo = () => (
       </g>
       <circle cx="62" cy="30" r="8" fill="#fdf8f0" />
     </svg>
-    <span aria-hidden>Fartkontroll</span>
+    <span aria-hidden>FartKollen</span>
   </span>
 );
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FartkontrollLogo, HehkLogo } from "./AppLogos";
+import { FartKollenLogo, HehkLogo } from "./AppLogos";
 import styles from "./ProcessLoop.module.scss";
 
 // The way of working as two loops, each marked with its app's own logo:
@@ -23,7 +23,7 @@ interface Loop {
 const LOOPS: Loop[] = [
   {
     name: "FartKollen",
-    logo: <FartkontrollLogo />,
+    logo: <FartKollenLogo />,
     phase: "finding the idea",
     stations: [
       { title: "Brainstorm", sub: "the idea, together with AI" },
