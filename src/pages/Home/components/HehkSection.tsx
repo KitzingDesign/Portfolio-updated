@@ -49,6 +49,17 @@ const MockupImg = styled.img`
   object-fit: contain;
 `;
 
+// The dot of the hehk. wordmark: a round circle in hehk. blue, as in the logo.
+const LogoDot = styled.span`
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.05em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  background: #1f4fd8;
+`;
+
 const Text = styled.p`
   margin-top: var(--space-lg);
   margin-bottom: var(--space-xxl);
@@ -59,7 +70,12 @@ const HehkSection = () => {
     <Container>
       <div>
         <TextContainer>
-          <h2>hehk. – A running game built with AI</h2>
+          <h2 aria-label="hehk. A running game built with AI">
+            <span aria-hidden>
+              hehk
+              <LogoDot />A running game built with AI
+            </span>
+          </h2>
           <Text>
             Running is more fun with friends, but finding the time to run
             together is hard. hehk. lets friends duel on their own runs. I took

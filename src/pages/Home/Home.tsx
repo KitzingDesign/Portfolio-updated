@@ -14,7 +14,7 @@ import { Helmet } from "react-helmet";
 // Section titles mapping
 const SECTION_TITLES = {
   home: "Home",
-  hehk: "hehk. – A running game built with AI",
+  hehk: "hehk. A running game built with AI",
   ericsson: "Ericsson – Private 5G Platform",
   thesis: "Master's Thesis",
   knowledge: "Knowledge Platform",
