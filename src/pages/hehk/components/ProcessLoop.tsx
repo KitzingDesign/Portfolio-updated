@@ -68,9 +68,9 @@ const describe = () =>
       `${l.name}, ${l.phase}: ${l.stations.map((s) => s.title.toLowerCase()).join(", ")}, and round again.`,
   ).join(" Then ");
 
-// One loop for small screens: the circle with numbered stops and the
-// app's logo in the middle; the step names sit in a list below it.
-const M = { cx: 150, cy: 150, r: 108, gap: 17 };
+// One loop for small screens: a small circle with numbered stops that
+// match the step list beside it.
+const M = { cx: 100, cy: 100, r: 72, gap: 22 };
 
 const mPoint = (deg: number) => {
   const rad = (deg * Math.PI) / 180;
@@ -84,7 +84,7 @@ const mArc = (from: number, to: number) => {
 };
 
 const MiniLoop = ({ loop }: { loop: Loop }) => (
-  <svg className={styles.mini} viewBox="0 0 300 300">
+  <svg className={styles.mini} viewBox="0 0 200 200">
     <defs>
       <marker
         id={`mini-arrow-${loop.name}`}
@@ -110,19 +110,16 @@ const MiniLoop = ({ loop }: { loop: Loop }) => (
       const p = mPoint(a);
       return (
         <g key={i}>
-          <circle cx={p.x} cy={p.y} r="15" className={styles.dot} />
-          <text x={p.x} y={p.y + 5.5} className={styles.num}>
+          <circle cx={p.x} cy={p.y} r="17" className={styles.miniDot} />
+          <text x={p.x} y={p.y + 6.5} className={styles.num}>
             {i + 1}
           </text>
         </g>
       );
     })}
-    <foreignObject x={M.cx - 90} y={M.cy - 36} width="180" height="72">
-      <div className={styles.centerBox}>
-        <span className={styles.logo}>{loop.logo}</span>
-        <span className={styles.phase}>{loop.phase}</span>
-      </div>
-    </foreignObject>
+    <text x={M.cx} y={M.cy + 12} className={styles.again}>
+      ↻
+    </text>
   </svg>
 );
 
@@ -210,26 +207,34 @@ const ProcessLoop = () => (
       />
     </svg>
 
-    {/* Small screens: each loop as its own circle with numbered stops,
-        the numbered steps under it, and the loops stacked */}
+    {/* Small screens: per loop, the logo on top, then a small circle with
+        numbered stops beside the matching step list; loops stacked */}
     <div className={styles.list} aria-hidden>
       {LOOPS.map((loop, li) => (
         <div key={loop.name}>
           {li === 1 && (
-            <svg className={styles.listBridge} viewBox="0 0 20 60">
-              <path d="M10 2 L10 46" className={styles.bridgePath} />
-              <path d="M3 44 L10 56 L17 44 z" className={styles.arrowHead} />
+            <svg className={styles.listBridge} viewBox="0 0 20 40">
+              <path d="M10 2 L10 28" className={styles.bridgePath} />
+              <path d="M4 27 L10 37 L16 27 z" className={styles.arrowHead} />
             </svg>
           )}
-          <MiniLoop loop={loop} />
-          <ol className={styles.steps}>
-            {loop.stations.map((s) => (
-              <li key={s.title}>
-                <strong>{s.title}</strong>
-                <span>{s.sub}</span>
-              </li>
-            ))}
-          </ol>
+          <div className={styles.card}>
+            <div className={styles.cardHead}>
+              <span className={styles.cardLogo}>{loop.logo}</span>
+              <span className={styles.cardPhase}>{loop.phase}</span>
+            </div>
+            <div className={styles.cardBody}>
+              <MiniLoop loop={loop} />
+              <ol className={styles.steps}>
+                {loop.stations.map((s) => (
+                  <li key={s.title}>
+                    <strong>{s.title}</strong>
+                    <span>{s.sub}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       ))}
     </div>

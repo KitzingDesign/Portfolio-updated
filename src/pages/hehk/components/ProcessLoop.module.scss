@@ -85,47 +85,93 @@ $muted: #545f7d;
   }
 }
 
+.card {
+  border: 1.5px solid #dfe6fa;
+  border-radius: 2rem;
+  padding: 1.8rem 1.8rem 2rem;
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid #dfe6fa;
+}
+
+.cardLogo {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.cardPhase {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: $muted;
+}
+
+.cardBody {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.6rem;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
 .mini {
   display: block;
   width: 100%;
-  max-width: 28rem;
-  margin: 0 auto;
   overflow: visible;
   font-family: "Manrope Variable", sans-serif;
 }
 
+.miniDot {
+  fill: #fff;
+  stroke: $blue;
+  stroke-width: 3.5;
+}
+
 .num {
   text-anchor: middle;
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 800;
   fill: $blue;
 }
 
+.again {
+  text-anchor: middle;
+  font-size: 34px;
+  fill: #b9c6ee;
+}
+
 .steps {
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 0;
   padding: 0;
   counter-reset: step;
+  display: grid;
+  gap: 0.8rem;
 
   li {
     counter-increment: step;
     display: grid;
-    grid-template-columns: 3.2rem 1fr;
-    padding: 1rem 0;
-    border-top: 1px solid #dfe6fa;
-    font-size: 1.5rem;
+    grid-template-columns: 1.8rem 1fr;
+    font-size: 1.3rem;
+    line-height: 1.35;
     color: $muted;
 
     &::before {
       content: counter(step);
       grid-row: span 2;
       font-weight: 800;
+      font-size: 1.4rem;
       color: $blue;
     }
 
     strong {
       font-family: "Bricolage Grotesque Variable", sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.5rem;
       color: $ink;
     }
   }
@@ -134,6 +180,6 @@ $muted: #545f7d;
 .listBridge {
   display: block;
   width: 2rem;
-  height: 6rem;
-  margin: 2.4rem auto;
+  height: 4rem;
+  margin: 1.2rem auto;
 }
