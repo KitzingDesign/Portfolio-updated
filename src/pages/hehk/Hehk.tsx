@@ -140,17 +140,19 @@ const HehkPage = () => {
           <h2 className={styles.heading}>
             Then it had to <span className={styles.accentLight}>work</span>
           </h2>
-          <p>
-            With hehk. the questions changed. It was no longer &ldquo;is this
-            fun?&rdquo; but &ldquo;does this work for everyone?&rdquo;. I kept
-            the same loop: sketch, build, and let friends try it on their own
-            runs. Most of what changed started with something a user said, and
-            the examples below show how.
-          </p>
-          <p className={styles.funFact}>
-            <strong>Fun fact:</strong> the name hehk. comes from the Finnish
-            word <em>hehku</em>, which means &ldquo;glow&rdquo;.
-          </p>
+          <div className={styles.introRow}>
+            <p>
+              With hehk. the questions changed. It was no longer &ldquo;is this
+              fun?&rdquo; but &ldquo;does this work for everyone?&rdquo;. I kept
+              the same loop: sketch, build, and let friends try it on their own
+              runs. Most of what changed started with something a user said, and
+              the examples below show how.
+            </p>
+            <p className={styles.funFact}>
+              <strong>Fun fact:</strong> the name hehk. comes from the Finnish
+              word <em>hehku</em>, which means &ldquo;glow&rdquo;.
+            </p>
+          </div>
 
           <div className={styles.story}>
             <div className={styles.storyText}>

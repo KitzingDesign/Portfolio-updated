@@ -276,10 +276,26 @@ $ink-muted: #545f7d;
   padding: 12rem 0;
 }
 
+// The opening paragraph with the fun fact beside it
+.introRow {
+  display: grid;
+  grid-template-columns: minmax(0, 62rem) 28rem;
+  gap: 6rem;
+  align-items: end;
+
+  > p {
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+}
+
 // A small side note, not a paragraph of the story
 .funFact {
-  display: inline-block;
-  margin-top: 2.4rem !important;
+  display: block;
   padding: 1rem 1.6rem;
   border-radius: 1.2rem;
   background: rgba(255, 255, 255, 0.1);
