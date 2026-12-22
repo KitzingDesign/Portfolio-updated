@@ -2,6 +2,7 @@ import HomeHeader from "./components/HomeHeader";
 import ReactFullpage from "@fullpage/react-fullpage";
 import MasterThesisSection from "./components/MastersThesis";
 import EricssonSection from "./components/EricssonSection";
+import HehkSection from "./components/HehkSection";
 import KnowledgeSection from "./components/KowledgeSection";
 import EmotionSection from "./components/EmotionSection";
 import DigitalizationSection from "./components/DigitalizationSection";
@@ -13,6 +14,7 @@ import { Helmet } from "react-helmet";
 // Section titles mapping
 const SECTION_TITLES = {
   home: "Home",
+  hehk: "hehk. – A running game built with AI",
   ericsson: "Ericsson – Private 5G Platform",
   thesis: "Master's Thesis",
   knowledge: "Knowledge Platform",
@@ -43,6 +45,7 @@ const HomePage = () => {
         }}
         anchors={[
           "home",
+          "hehk",
           "ericsson",
           "thesis",
           "knowledge",
@@ -55,6 +58,9 @@ const HomePage = () => {
             <ReactFullpage.Wrapper>
               <div className="section">
                 <HomeHeader />
+              </div>
+              <div className="section">
+                <HehkSection />
               </div>
               <div className="section">
                 <EricssonSection />
