@@ -9,7 +9,7 @@ import CompareSlider from "./components/CompareSlider";
 import ProcessLoop from "./components/ProcessLoop";
 import SketchPair from "./components/SketchPair";
 import HomeScreen from "@/assets/images/hehk/home.png";
-import DuelScreen from "@/assets/images/hehk/duel.png";
+import FairDuelScreen from "@/assets/images/hehk/fair-duel.webp";
 import GoalsScreen from "@/assets/images/hehk/goals.png";
 import BuildTogether from "@/assets/images/hehk/build-together.png";
 
@@ -182,8 +182,8 @@ const HehkPage = () => {
             </div>
             <div className={styles.storyPhone}>
               <img
-                src={DuelScreen}
-                alt="A 7-day distance duel in hehk."
+                src={FairDuelScreen}
+                alt="Starting a duel in hehk.: Fair mode compares each runner with their own last 4 weeks"
                 loading="lazy"
               />
             </div>
