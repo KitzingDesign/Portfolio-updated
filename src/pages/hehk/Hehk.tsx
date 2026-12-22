@@ -162,6 +162,10 @@ const HehkPage = () => {
             tech stack chosen for production, first as a web app and then as the
             mobile app it is today.
           </p>
+          <p className={styles.funFact}>
+            <strong>Fun fact:</strong> the name hehk. comes from the Finnish
+            word <em>hehku</em>, which means &ldquo;glow&rdquo;.
+          </p>
           <ol className={styles.steps}>
             {STEPS.map((s) => (
               <li key={s}>{s}</li>

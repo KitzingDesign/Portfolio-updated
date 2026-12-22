@@ -259,6 +259,21 @@ $ink-muted: #545f7d;
   padding: 12rem 0;
 }
 
+// A small side note, not a paragraph of the story
+.funFact {
+  display: inline-block;
+  margin-top: 2.4rem !important;
+  padding: 1rem 1.6rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 1.5rem !important;
+  color: rgba(255, 255, 255, 0.85);
+
+  strong {
+    color: #ffc2b8;
+  }
+}
+
 .steps {
   list-style: none;
   padding: 0;
