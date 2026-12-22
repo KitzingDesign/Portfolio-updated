@@ -108,34 +108,15 @@ $ink-muted: #545f7d;
     width: 90%;
   }
 
-  // On phones the drag phone comes straight after the headline, so the
-  // interactive part is on the first screen; the text follows below it.
+  // On phones the text comes first and the drag phone follows below it.
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 2.4rem;
-
-    .heroText {
-      display: contents;
-    }
-
-    h1 {
-      order: 1;
-    }
+    gap: 5.6rem;
 
     .heroPhone {
-      order: 2;
       width: 100%;
-      max-width: 20rem;
-      margin: 0.4rem auto 1.2rem;
-    }
-
-    .summary {
-      order: 3;
-    }
-
-    .liveLink {
-      order: 4;
-      justify-self: start;
+      max-width: 24rem;
+      margin: 0 auto;
     }
   }
 }
