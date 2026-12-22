@@ -63,11 +63,12 @@ const HehkPage = () => {
               <span className={styles.accentLight}>design review</span>
             </h1>
             <p className={styles.summary}>
-              Running is more fun with friends, but finding the time is hard.
-              hehk. lets us run together apart, through duels. The app was built
-              in short iterations: sketches, then AI-built interactive
-              prototypes that real users (aka my friends) tried, with their
-              feedback shaping the next round.
+              Running is more fun with friends, but finding the time to run
+              together is hard. hehk. fixes that with duels, so we can run
+              together even when we&apos;re apart. The app was built in short
+              rounds: first sketches, then interactive prototypes made with AI.
+              Real users (aka my friends) tried them on their own runs, and
+              their feedback shaped the next round.
             </p>
             <a
               className={styles.liveLink}
