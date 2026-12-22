@@ -144,15 +144,12 @@ const HehkPage = () => {
             With hehk. the questions changed. It was no longer &ldquo;is this
             fun?&rdquo; but &ldquo;does this work for everyone?&rdquo;. I kept
             the same loop: sketch, build, and let friends try it on their own
-            runs.
+            runs. Most of what changed started with something a user said, and
+            the examples below show how.
           </p>
           <p className={styles.funFact}>
             <strong>Fun fact:</strong> the name hehk. comes from the Finnish
             word <em>hehku</em>, which means &ldquo;glow&rdquo;.
-          </p>
-          <p className={styles.storiesIntro}>
-            Most of what changed started with something a user said. Here are
-            the clearest examples.
           </p>
 
           <div className={styles.story}>
