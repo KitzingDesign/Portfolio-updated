@@ -130,11 +130,6 @@ const HehkPage = () => {
             resultAlt="FartKollen dashboard: level, XP and a leaderboard"
             caption="My sketches were rough, but they said what I had a hard time putting into words. Claude turned this one into a working dashboard."
           />
-          <p className={styles.asideLight}>
-            <strong>Fair warning:</strong> the design was rough, to put it
-            kindly. It was built in a day or two to test the idea, not to look
-            good.
-          </p>
         </div>
       </section>
 
