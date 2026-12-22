@@ -119,12 +119,16 @@ const HehkPage = () => {
       <section className={styles.muted} id="part-1">
         <div className={styles.column}>
           <h2 className={styles.heading}>
-            It started as <span className={styles.accentDark}>play</span>
+            A side project that <span className={styles.accentDark}>stuck</span>
           </h2>
           <p>
-            FartKollen was never meant to be a product. It started with a simple
-            question: what if my runs felt like a game? Once my friends and I
-            used it for real, it kept proving my assumptions wrong.
+            FartKollen started as a side project: a way to play around with what
+            AI-driven development could do, and to try an idea I&apos;d been
+            thinking about for a while. When my friends and I started using it
+            for real, I realized it was quite engaging, and the feedback kept
+            coming. I built, tested and rebuilt, over and over, until it felt
+            fun enough to keep working on. Here are a few of the things that
+            changed along the way.
           </p>
           <dl className={styles.turns}>
             {PART_ONE.map((t) => (
