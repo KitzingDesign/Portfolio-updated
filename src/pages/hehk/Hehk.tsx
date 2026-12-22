@@ -94,11 +94,9 @@ const HehkPage = () => {
             How I <span className={styles.accentDark}>worked</span>
           </h2>
           <p>
-            Instead of polishing mockups before anyone had seen them, I worked
-            in short loops. Claude helped me shape the idea and build working
-            prototypes in hours. My own sketches decided the details whenever I
-            wanted something to look or feel a certain way. And real use, with
-            friends on their own runs, decided what stayed.
+            The work happened in two loops. FartKollen was about finding the
+            idea, and hehk. was about shaping it into a product. A market check
+            in between showed the idea was worth taking further.
           </p>
         </div>
         <ProcessLoop />

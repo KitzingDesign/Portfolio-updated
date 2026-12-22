@@ -1,49 +1,163 @@
+$blue: #1f4fd8;
+$ink: #0e1630;
+$muted: #545f7d;
+
 .figure {
-  margin: 0;
+  margin: 6rem 0 0;
 }
 
 .svg {
   display: block;
   width: 100%;
-  max-width: 80rem;
+  max-width: 120rem;
   height: auto;
   margin: 0 auto;
   font-family: "Manrope Variable", sans-serif;
   overflow: visible;
+
+  @media (max-width: 700px) {
+    display: none;
+  }
 }
 
-.loopPath {
+.loopPath,
+.bridgePath {
   fill: none;
-  stroke: #1f4fd8;
+  stroke: $blue;
   stroke-width: 3;
 }
 
+.bridgePath {
+  stroke-dasharray: 6 7;
+}
+
 .arrowHead {
-  fill: #1f4fd8;
+  fill: $blue;
 }
 
 .dot {
   fill: #fff;
-  stroke: #1f4fd8;
+  stroke: $blue;
   stroke-width: 4;
 }
 
-.title {
+.title,
+.name,
+.bridgeTitle {
   font-family: "Bricolage Grotesque Variable", sans-serif;
   font-weight: 800;
-  font-size: 24px;
-  fill: #0e1630;
+  fill: $ink;
+}
+
+.title {
+  font-size: 21px;
+}
+
+.name {
+  text-anchor: middle;
+  font-size: 26px;
+}
+
+.bridgeTitle {
+  text-anchor: middle;
+  font-size: 19px;
+  fill: $blue;
 }
 
 .sub {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  fill: #545f7d;
+  fill: $muted;
 }
 
 .center {
   text-anchor: middle;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 600;
-  fill: #545f7d;
+  fill: $muted;
+}
+
+// Small screens: the loops as a list
+.list {
+  display: none;
+  width: 90%;
+  margin: 0 auto;
+
+  @media (max-width: 700px) {
+    display: block;
+  }
+}
+
+.listLoop {
+  border: 2px solid $blue;
+  border-radius: 2.4rem;
+  padding: 2.4rem 2.4rem 2rem;
+
+  ol {
+    list-style: none;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    counter-reset: step;
+  }
+
+  li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    padding: 1rem 0;
+    border-top: 1px solid #dfe6fa;
+    font-size: 1.5rem;
+    color: $muted;
+
+    &::before {
+      content: counter(step);
+      grid-row: span 2;
+      font-weight: 800;
+      color: $blue;
+    }
+
+    strong {
+      font-family: "Bricolage Grotesque Variable", sans-serif;
+      font-size: 1.8rem;
+      color: $ink;
+    }
+  }
+}
+
+.list .listName {
+  margin: 0;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: $ink;
+
+  span {
+    display: block;
+    font-family: "Manrope Variable", sans-serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: $muted;
+  }
+}
+
+.list .listAgain {
+  margin: 0.8rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: $blue;
+}
+
+.list .listBridge {
+  margin: 0 0 0 3.6rem;
+  padding: 2rem 0 2rem 2.4rem;
+  border-left: 2px dashed $blue;
+  font-size: 1.5rem;
+  color: $muted;
+
+  strong {
+    display: block;
+    font-family: "Bricolage Grotesque Variable", sans-serif;
+    font-size: 1.8rem;
+    color: $blue;
+  }
 }
