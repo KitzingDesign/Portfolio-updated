@@ -68,6 +68,64 @@ const describe = () =>
       `${l.name}, ${l.phase}: ${l.stations.map((s) => s.title.toLowerCase()).join(", ")}, and round again.`,
   ).join(" Then ");
 
+// One loop for small screens: the circle with numbered stops and the
+// app's logo in the middle; the step names sit in a list below it.
+const M = { cx: 150, cy: 150, r: 108, gap: 17 };
+
+const mPoint = (deg: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: M.cx + M.r * Math.cos(rad), y: M.cy + M.r * Math.sin(rad) };
+};
+
+const mArc = (from: number, to: number) => {
+  const a = mPoint(from + M.gap);
+  const b = mPoint(to - M.gap);
+  return `M ${a.x} ${a.y} A ${M.r} ${M.r} 0 0 1 ${b.x} ${b.y}`;
+};
+
+const MiniLoop = ({ loop }: { loop: Loop }) => (
+  <svg className={styles.mini} viewBox="0 0 300 300">
+    <defs>
+      <marker
+        id={`mini-arrow-${loop.name}`}
+        viewBox="0 0 10 10"
+        refX="7"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,0 L10,5 L0,10 z" className={styles.arrowHead} />
+      </marker>
+    </defs>
+    {ANGLES.map((a, i) => (
+      <path
+        key={i}
+        d={mArc(a, ANGLES[(i + 1) % 4] + (i === 3 ? 360 : 0))}
+        className={styles.loopPath}
+        markerEnd={`url(#mini-arrow-${loop.name})`}
+      />
+    ))}
+    {ANGLES.map((a, i) => {
+      const p = mPoint(a);
+      return (
+        <g key={i}>
+          <circle cx={p.x} cy={p.y} r="15" className={styles.dot} />
+          <text x={p.x} y={p.y + 5.5} className={styles.num}>
+            {i + 1}
+          </text>
+        </g>
+      );
+    })}
+    <foreignObject x={M.cx - 90} y={M.cy - 36} width="180" height="72">
+      <div className={styles.centerBox}>
+        <span className={styles.logo}>{loop.logo}</span>
+        <span className={styles.phase}>{loop.phase}</span>
+      </div>
+    </foreignObject>
+  </svg>
+);
+
 const ProcessLoop = () => (
   <figure className={styles.figure}>
     <svg
@@ -152,26 +210,26 @@ const ProcessLoop = () => (
       />
     </svg>
 
-    {/* Small screens: the same loops as a list */}
+    {/* Small screens: each loop as its own circle with numbered stops,
+        the numbered steps under it, and the loops stacked */}
     <div className={styles.list} aria-hidden>
       {LOOPS.map((loop, li) => (
         <div key={loop.name}>
-          {li === 1 && <span className={styles.listBridge} />}
-          <div className={styles.listLoop}>
-            <div className={styles.listName}>
-              <span className={styles.logo}>{loop.logo}</span>
-              <span className={styles.phase}>{loop.phase}</span>
-            </div>
-            <ol>
-              {loop.stations.map((s) => (
-                <li key={s.title}>
-                  <strong>{s.title}</strong>
-                  <span>{s.sub}</span>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.listAgain}>↻ and round again</p>
-          </div>
+          {li === 1 && (
+            <svg className={styles.listBridge} viewBox="0 0 20 60">
+              <path d="M10 2 L10 46" className={styles.bridgePath} />
+              <path d="M3 44 L10 56 L17 44 z" className={styles.arrowHead} />
+            </svg>
+          )}
+          <MiniLoop loop={loop} />
+          <ol className={styles.steps}>
+            {loop.stations.map((s) => (
+              <li key={s.title}>
+                <strong>{s.title}</strong>
+                <span>{s.sub}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       ))}
     </div>
