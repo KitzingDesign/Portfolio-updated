@@ -77,8 +77,8 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
         <span className={styles.island} aria-hidden />
       </div>
       <div className={styles.labels} aria-hidden>
-        <span>hehk, today</span>
-        <span>FartKollen, July</span>
+        <span>hehk, December 2026</span>
+        <span>FartKollen, July 2026</span>
       </div>
     </div>
   );
