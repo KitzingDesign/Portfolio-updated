@@ -52,7 +52,7 @@ const HehkPage = () => {
   return (
     <div className={styles.page}>
       <Helmet>
-        <title>hehk – From idea to production | Jakob Kitzing</title>
+        <title>hehk. – From idea to production | Jakob Kitzing</title>
       </Helmet>
 
       <header className={`${styles.cobalt} ${styles.hero}`}>
@@ -82,7 +82,7 @@ const HehkPage = () => {
           <div className={styles.heroPhone}>
             <CompareSlider
               topSrc={HomeScreen}
-              topAlt="hehk home screen: level, duels and weekly goals"
+              topAlt="hehk. home screen: level, duels and weekly goals"
             />
           </div>
         </div>
@@ -173,7 +173,7 @@ const HehkPage = () => {
             tone="cobalt"
             sketchLabel="Duel screen sketch"
             resultSrc={DuelScreen}
-            resultAlt="A 7-day distance duel in hehk"
+            resultAlt="A 7-day distance duel in hehk."
             caption="The duel screen went through the most rounds, because it became the heart of the app."
           />
         </div>

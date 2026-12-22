@@ -7,7 +7,7 @@ interface CompareSliderProps {
   topAlt: string;
 }
 
-// A phone showing hehk, with FartKollen peeking in from the right. Dragging
+// A phone showing hehk., with FartKollen peeking in from the right. Dragging
 // the vertical handle left (or the arrow keys on it) reveals more of
 // FartKollen underneath.
 const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
@@ -63,7 +63,7 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
             style={{ left: `${pos}%` }}
             role="slider"
             tabIndex={0}
-            aria-label="Compare hehk with FartKollen, where it started"
+            aria-label="Compare hehk. with FartKollen, where it started"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pos)}
@@ -77,8 +77,14 @@ const CompareSlider = ({ topSrc, topAlt }: CompareSliderProps) => {
         <span className={styles.island} aria-hidden />
       </div>
       <div className={styles.labels} aria-hidden>
-        <span>hehk, December 2026</span>
-        <span>FartKollen, July 2026</span>
+        <span className={styles.label}>
+          <strong>hehk.</strong>
+          December 2026
+        </span>
+        <span className={styles.label}>
+          <strong>FartKollen</strong>
+          July 2026
+        </span>
       </div>
     </div>
   );
