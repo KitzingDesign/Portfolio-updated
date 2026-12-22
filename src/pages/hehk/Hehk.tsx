@@ -104,10 +104,9 @@ const HehkPage = () => {
             <p>
               A market check showed nothing quite like it existed, so I started
               over in a new repo with a production tech stack. hehk. was about
-              shaping the product: sketching details by hand, prototyping them,
-              and letting friends use them on their own runs. That loop gave the
-              app fair duels, weekly goals, support for more watches and a
-              cleaner layout, first as a web app and then on iPhone and Android.
+              shaping the product. That loop gave the app fair duels, weekly
+              goals, support for more watches and a cleaner layout, first as a
+              web app and then on iPhone and Android.
             </p>
           </div>
         </div>
