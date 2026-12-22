@@ -92,6 +92,13 @@
   gap: 2rem;
   margin-top: 2.4rem;
   padding: 0 0.6rem;
+  white-space: nowrap;
+
+  // The phone is narrower on small screens; let the labels reach a little
+  // past its edges so each stays on one line.
+  @media (max-width: 900px) {
+    margin-inline: -2.4rem;
+  }
 }
 
 .label {
